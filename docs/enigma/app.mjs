@@ -61,7 +61,7 @@ function showMusic(open){
   if(open===!player.hidden)return
   player.hidden=!open
   music.setAttribute('aria-expanded',String(open))
-  music.title=open?'Close YouTube player':'Play HEXST0RM on YouTube'
+  music.title=open?'Close YouTube player':'Play HEXSTORM by LXZT on YouTube'
   music.setAttribute('aria-label',music.title)
   if(!open){
     player.querySelector('iframe').remove()
@@ -69,11 +69,11 @@ function showMusic(open){
   }
   mute()
   const video=document.createElement('iframe')
-  video.title='HEXST0RM 1 HOUR (SLOWED) · YouTube'
+  video.title='LXZT – HEXSTORM (Slowed/Reverb) · YouTube'
   video.referrerPolicy='strict-origin-when-cross-origin'
   video.allow='autoplay; encrypted-media; fullscreen'
   video.allowFullscreen=true
-  video.src='https://www.youtube-nocookie.com/embed/bCivwkNAzVQ?playsinline=1&autoplay=1'
+  video.src='https://www.youtube-nocookie.com/embed/N8RovtpUdUA?playsinline=1&autoplay=1'
   player.append(video)
 }
 music.onclick=()=>showMusic(player.hidden)
