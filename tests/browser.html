@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0}iframe{display:block;border:0}</style>
+<iframe width="390" height="1220" title="Tau"></iframe>
+<output id="report">Waiting</output>
+<script type="module">
+const frame=document.querySelector('iframe'),report=document.querySelector('output')
+const find=s=>frame.contentDocument.querySelector(s)
+const txt=s=>find(s).textContent
+const ensure=(test,label)=>{if(!test)throw Error(label)}
+const load=()=>new Promise(resolve=>{frame.onload=resolve;frame.src='./'})
+const state=()=>[txt('#badge'),txt('#begin'),txt('#end'),txt('#duration')].join('/')
+try {
+  await load()
+  ensure(/^SESSION #[0-9A-F]{8}$/.test(txt('#badge')),'id')
+  ensure(txt('#clock')!=='00:00:00','auto')
+  for(const name of ['m','u','n','p','f'])ensure(/^\d{3}$/.test(txt('#'+name)),name)
+  const initial=state()
+  await load()
+  ensure(initial!==state(),'new draw on reload')
+  find('#min').value='1000';find('#max').value='010'
+  find('#launch').click()
+  ensure(txt('#notice').length>0,'invalid range')
+  find('#max').value='1000';find('#launch').click()
+  ensure(txt('#duration')==='001 mTau','carry')
+  find('#pin').click()
+  const saved=state()
+  await load()
+  ensure(saved===state() && find('#pin').checked,'restore')
+  find('#launch').click()
+  ensure(state()!==saved,'redraw while pinned')
+  find('#pin').click()
+  find('[data-mode=manual]').click();find('#manual').value='8';find('#launch').click()
+  ensure(txt('#duration')==='008 µTau','manual')
+  find('[data-mode=cycle]').click();find('#launch').click()
+  ensure(txt('#duration')==='007 µTau','cycle')
+  find('#freeze').click()
+  ensure(find('#freeze').getAttribute('aria-pressed')==='true','hold')
+  find('#help').click()
+  ensure(find('#about').open,'help')
+  find('#close').click()
+  await load()
+  for(const width of [320,375,500,901,1150,390]){
+    frame.width=width
+    void frame.offsetWidth
+    ensure(frame.contentDocument.documentElement.scrollWidth<=width,'overflow '+width)
+  }
+  report.textContent='PASS'
+}catch(e){report.textContent='FAIL '+e.message}
+</script>

@@ -1,0 +1,144 @@
+import {pad,blocks,clock,instant,MICRO,draw,badge,phase,validSession,validUnits} from './tau.mjs'
+const $=id=>document.getElementById(id)
+const key='tau-countdown.session.v1'
+let frozen=false,mode='random',session,lastPhase,previousClock='',previousUtc=''
+const fields={}
+function numberField(group,id,label,value){
+  const box=document.createElement('div')
+  box.className='field'
+  box.innerHTML='<label for="'+id+'">'+label+' (µTau)</label><div class="step"><button type="button" aria-label="Diminuer : '+label+'">−</button><input id="'+id+'" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button" aria-label="Augmenter : '+label+'">+</button></div>'
+  $(group+'Fields').append(box)
+  const input=$(id)
+  fields[id]=input
+  input.value=pad(value)
+  input.onfocus=()=>input.select()
+  input.onblur=()=>{if(validUnits(Number(input.value)))input.value=pad(Number(input.value))}
+  const change=by=>{
+    input.value=pad(Math.min(1000,Math.max(1,(Number(input.value)||0)+by)))
+    $('notice').textContent=''
+  }
+  box.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>change(i?1:-1))
+  input.onkeydown=e=>{
+    if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();change(e.key==='ArrowUp'?1:-1)}
+  }
+}
+function create(mode,min,max,manual){
+  const units=mode==='random'?draw(min,max):mode==='manual'?manual:7
+  return {id:badge(),mode,min,max,units,start:Date.now()}
+}
+function save(){
+  try{
+    if($('pin').checked)localStorage.setItem(key,JSON.stringify(session))
+    else localStorage.removeItem(key)
+  }catch{
+    $('pin').checked=false
+    $('notice').textContent='Stockage indisponible. Cette session reste ouverte ici.'
+  }
+}
+try {
+  const prior=JSON.parse(localStorage.getItem(key))
+  if(validSession(prior)){session=prior;$('pin').checked=true}
+}catch{}
+session??=create('random',15,250,60)
+numberField('random','min','Minimum',session.min)
+numberField('random','max','Maximum',session.max)
+numberField('manual','manual','Durée',session.mode==='manual'?session.units:60)
+function select(next){
+  mode=next
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
+  for(const name of ['random','manual','cycle']) $(name+'Fields').hidden=mode!==name
+  const [icon,label]={random:['shuffle','Nouveau tirage'],manual:['go','Lancer le compte à rebours'],cycle:['loop','Lancer le cycle 7-3']}[mode]
+  $('actionLabel').textContent=label
+  $('actionIcon').setAttribute('href','#'+icon)
+  $('notice').textContent=''
+}
+select(session.mode)
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>select(b.dataset.mode))
+$('pin').onchange=()=>{$('notice').textContent='';save()}
+$('settings').onsubmit=e=>{
+  e.preventDefault()
+  const read=id=>/^\d{1,4}$/.test(fields[id].value)?Number(fields[id].value):NaN
+  const min=mode==='random'?read('min'):session.min
+  const max=mode==='random'?read('max'):session.max
+  const manual=read('manual')
+  const error=$('notice')
+  if(![min,max,...(mode==='manual'?[manual]:[])].every(validUnits)){
+    error.textContent='Saisis un entier entre 001 et 1 000 µTau.';return
+  }
+  if(min>max){error.textContent='Le minimum doit être inférieur ou égal au maximum.';return}
+  error.textContent=''
+  session=create(mode,min,max,manual)
+  lastPhase=undefined
+  if($('pin').checked)save()
+  render(now())
+}
+function stamp(offset){
+  const [y,m,u]=instant(session.start,offset)
+  return y+' · '+m+' <small>mTau</small> · '+u+' <small>µTau</small>'
+}
+const digits=['year','m','u','n','p','f'].map($)
+const hand=$('hand'),arc=$('arc'),bar=$('progress')
+for(let i=0;i<120;i++){
+  const mark=document.createElementNS('http://www.w3.org/2000/svg','line')
+  const major=i%5===0
+  for(const [k,v] of Object.entries({x1:250,y1:23,x2:250,y2:major?35:29,stroke:major?'#a1cfdb':'#45627b','stroke-width':major?2:1,transform:'rotate('+i*3+' 250 250)'}))mark.setAttribute(k,v)
+  $('ticks').append(mark)
+}
+let anchor=performance.timeOrigin
+function resetTime(){anchor=Date.now()-performance.now()}
+function now(){
+  const p=performance.now()
+  if(Math.abs(anchor+p-Date.now())>50)resetTime()
+  return anchor+p
+}
+let arcStep=-1
+function render(t){
+  const values=instant(t)
+  for(let i=0;i<(frozen?4:6);i++){
+    if(digits[i].textContent!==values[i])digits[i].firstChild.data=values[i]
+  }
+  const pos=(Number(values[3])+Number(values[4])/1000+Number(values[5])/1e6)/1000
+  hand.style.transform='rotate('+pos*360+'deg)'
+  if(Math.floor(pos*250)!==arcStep){
+    arcStep=Math.floor(pos*250)
+    arc.setAttribute('stroke-dasharray',pos+' 1')
+  }
+  const sec=Math.floor(t/1000)
+  if(sec!==previousUtc){$('utc').textContent=new Date(t).toISOString().slice(11,19);previousUtc=sec}
+  const {offset,part,units,end}=phase(session,t)
+  const left=Math.max(0,end-t)
+  if(lastPhase!==offset){
+    $('badge').textContent='SESSION #'+session.id
+    $('duration').textContent=blocks(units)
+    $('begin').innerHTML=stamp(offset)
+    $('end').innerHTML=stamp(offset+units)
+    $('sessionLabel').textContent=part?'Cycle 7-3 · intervalle '+part+'/2':session.mode==='manual'?'Durée manuelle':'Durée tirée pour cette session'
+    lastPhase=offset
+    previousClock=''
+  }
+  if(previousClock!==Math.ceil(left/1000)){
+    $('clock').innerHTML=clock(left).join('<span>:</span>')
+    $('status').textContent=left?'Temps restant':'Échéance atteinte'
+    previousClock=Math.ceil(left/1000)
+  }
+  bar.style.transform='scaleX('+Math.min(1,left/(units*MICRO))+')'
+}
+function frame(){render(now());requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){resetTime();render(now())}})
+addEventListener('pageshow',()=>render(now()))
+$('freeze').onclick=()=>{
+  frozen=!frozen
+  $('freeze').setAttribute('aria-pressed',String(frozen))
+  $('freezeLabel').textContent=frozen?'Reprendre pTau et fTau':'Figer pTau et fTau'
+  $('freezeIcon').textContent=frozen?'▶':'Ⅱ'
+}
+$('help').onclick=()=>$('about').showModal()
+$('close').onclick=()=>$('about').close()
+$('about').onclick=e=>{if(e.target===$('about') && e.clientX<$('about').getBoundingClientRect().left)$('about').close()}
+if(!document.fullscreenEnabled)$('full').hidden=true
+$('full').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen()
+      else await document.documentElement.requestFullscreen()}
+  catch{$('notice').textContent='Le plein écran est indisponible dans ce navigateur.'}
+}
+frame()
