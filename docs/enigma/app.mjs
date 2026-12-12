@@ -83,14 +83,15 @@ function finish(){
 }
 function frame(t){
   if(finished)return
-  const {ended,tau}=remaining(anchorTime())
+  const now=anchorTime()
+  const {ended,tau}=remaining(now)
   for(let i=0;i<3;i++)display(i,tau[i])
   $('p').firstChild.data=tau[3]
   $('f').firstChild.data=tau[4]
   if(ended)finish()
   if(!paused)visual+=t-lastTime
-  if(ended||lastPaint<0||(!paused&&t-lastPaint>=50)){
-    paint(visual,ended?1:heat(visual),ended)
+  if(ended||lastPaint<0||t-lastPaint>=(paused?300000:50)){
+    paint(visual,heat(now),ended)
     lastPaint=t
   }
   lastTime=t

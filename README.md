@@ -10,7 +10,7 @@ Dans l’en-tête, l’heure UTC et son équivalent Tau sont synchronisés à la
 
 ## [ENIGMA](https://ivan-fr.github.io/tau-countdown/enigma/)
 
-An English, Tau-only countdown to midnight in Paris on January 1, 2027 (23:00 UTC on December 31). The code rain shifts from gold and violet to red over the first minute of animation. Sound is opt-in. The animation can be paused independently of the countdown. At the deadline the five time blocks stop at zero.
+An English, Tau-only countdown to midnight in Paris on January 1, 2027 (23:00 UTC on December 31). The code rain shifts from gold and violet to red from midnight on December 12, 2026 to midnight on January 1, 2027, Paris time. The color follows the remaining time and survives reloads without storing visitor data. Sound is opt-in. The animation can be paused independently of the countdown. At the deadline the five time blocks stop at zero.
 
 ## Sessions
 
