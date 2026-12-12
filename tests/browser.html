@@ -70,7 +70,9 @@ try {
     find('#music').click()
     ensure(find('#player iframe').src.startsWith('https://www.youtube-nocookie.com/embed/N8RovtpUdUA?'),'soundtrack')
     const video=find('#player iframe')
-    ensure(video.allow.includes('autoplay') && new URL(video.src).searchParams.get('autoplay')==='1','play on music click')
+    const params=new URL(video.src).searchParams
+    ensure(video.allow.includes('autoplay') && params.get('autoplay')==='1','play on music click')
+    ensure(params.get('loop')==='1' && params.get('playlist')==='N8RovtpUdUA','loop only the selected track')
     for(const width of [320,390,780,1280]){
       frame.width=width
       const box=find('#player iframe').getBoundingClientRect()

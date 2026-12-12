@@ -73,7 +73,9 @@ function showMusic(open){
   video.referrerPolicy='strict-origin-when-cross-origin'
   video.allow='autoplay; encrypted-media; fullscreen'
   video.allowFullscreen=true
-  video.src='https://www.youtube-nocookie.com/embed/N8RovtpUdUA?playsinline=1&autoplay=1'
+  const track='N8RovtpUdUA'
+  const params=new URLSearchParams({playsinline:1,autoplay:1,loop:1,playlist:track})
+  video.src=`https://www.youtube-nocookie.com/embed/${track}?${params}`
   player.append(video)
 }
 music.onclick=()=>showMusic(player.hidden)
@@ -107,7 +109,6 @@ motion()
 function finish(){
   finished=true
   document.body.classList.add('ended')
-  showMusic(false);music.hidden=true
   mute();$('sound').hidden=true;$('motion').hidden=true
 }
 function frame(t){
