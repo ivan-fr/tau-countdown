@@ -45,6 +45,7 @@ function mute(){
 $('sound').onclick=()=>{
   if(audio){mute();return}
   if(finished)return
+  showMusic(false)
   audio=new AudioContext()
   volume=audio.createGain()
   volume.gain.value=0;volume.connect(audio.destination)
@@ -55,6 +56,32 @@ $('sound').onclick=()=>{
   volume.gain.setTargetAtTime(.034,audio.currentTime,.65)
   $('sound').setAttribute('aria-pressed','true')
 }
+const music=$('music'),player=$('player')
+function showMusic(open){
+  if(open===!player.hidden)return
+  player.hidden=!open
+  music.setAttribute('aria-expanded',String(open))
+  music.title=open?'Close YouTube player':'Open YouTube player'
+  music.setAttribute('aria-label',music.title)
+  if(!open){
+    player.querySelector('iframe').remove()
+    return
+  }
+  mute()
+  const video=document.createElement('iframe')
+  video.title='HEXST0RM 1 HOUR (SLOWED) · YouTube'
+  video.referrerPolicy='strict-origin-when-cross-origin'
+  video.allowFullscreen=true
+  video.src='https://www.youtube-nocookie.com/embed/bCivwkNAzVQ?playsinline=1'
+  player.append(video)
+}
+music.onclick=()=>showMusic(player.hidden)
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!player.hidden){
+    showMusic(false)
+    music.focus()
+  }
+})
 if(!window.AudioContext)$('sound').hidden=true
 if(!document.fullscreenEnabled)$('full').hidden=true
 $('full').onclick=async()=>{
@@ -79,6 +106,7 @@ motion()
 function finish(){
   finished=true
   document.body.classList.add('ended')
+  showMusic(false);music.hidden=true
   mute();$('sound').hidden=true;$('motion').hidden=true
 }
 function frame(t){

@@ -65,6 +65,18 @@ try {
     find('#motion').click()
     ensure(find('#motion').getAttribute('aria-pressed')!==paused,'animation toggle')
   }
+  ensure(!find('#player iframe'),'no player until requested')
+  if(!find('#music').hidden){
+    find('#music').click()
+    ensure(find('#player iframe').src.startsWith('https://www.youtube-nocookie.com/embed/bCivwkNAzVQ?'),'soundtrack')
+    for(const width of [320,390,780,1280]){
+      frame.width=width
+      const box=find('#player iframe').getBoundingClientRect()
+      ensure(box.width>=200 && box.height>=200 && box.left>=0 && box.right<=width,'player size '+width)
+    }
+    find('#music').click()
+    ensure(!find('#player iframe') && find('#player').hidden,'close player')
+  }
   for(const width of [320,390,780,1280]){
     frame.width=width
     void frame.offsetWidth
