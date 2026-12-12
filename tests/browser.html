@@ -54,6 +54,7 @@ try {
   await load('./enigma/')
   ensure(frame.contentDocument.documentElement.lang==='en','English')
   ensure(find('#triangle') && find('#rain'),'art')
+  ensure(find('.token b').innerText==='τ³','lowercase tau on UniScan link')
   for(const id of ['m','u','n']){
     ensure(/^\d{3}$/.test(find('#'+id).getAttribute('aria-label')),'Tau digits '+id)
     ensure(find('#'+id).querySelectorAll('svg').length===3,'digital display '+id)

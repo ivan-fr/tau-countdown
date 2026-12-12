@@ -76,7 +76,7 @@ header{height:56px}main{--size:min(83vw,86vh);padding-bottom:4vh}.vision{width:3
   #player a{display:none}
 }
 .token{position:fixed;z-index:5;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));height:44px;padding:0 13px;gap:9px;color:#ffbf59;background:#100b06ed;border:1px solid #ffb13c80;border-radius:22px;font:12px var(--mono);letter-spacing:.03em;text-decoration:none}
-.token b{color:#62efda;font-size:20px;letter-spacing:-.08em}
+.token b{text-transform:none;color:#62efda;font-size:20px;letter-spacing:-.08em}
 .token:is(:hover,:focus-visible){color:#ffdc91;border-color:currentColor;box-shadow:0 0 20px #ffa72b45}
 @media(max-height:480px){.token{width:44px;justify-content:center;padding:0}.token span{display:none}}
 @media(max-height:320px){.token{bottom:6px}}
