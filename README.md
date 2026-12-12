@@ -6,6 +6,8 @@
 
 L’horloge affiche l’année Tau et cinq groupes de trois chiffres. Les tranches rapides pTau et fTau peuvent être figées indépendamment de la session.
 
+Dans l’en-tête, l’heure UTC et son équivalent Tau sont synchronisés à la seconde. La valeur Tau est la durée depuis minuit UTC tronquée au nTau. Par exemple, **16:34:10 UTC** correspond à **001 mTau · 890 µTau · 234 nTau**. Le cadran conserve l’Instant Tau continu.
+
 ## Sessions
 
 * À l’ouverture, une durée entière entre 015 et 250 µTau inclus est tirée dans le navigateur. Les deux bornes sont réglables de 001 à 1 000 µTau. Un tirage peut donner la même durée que le précédent.

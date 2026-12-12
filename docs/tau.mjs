@@ -18,6 +18,12 @@ export function instant(ms,offset=0) {
   return [String(year+2000).padStart(4,'0'), pad(Math.floor(remainder/1000)), pad(remainder%1000),
     pad(Math.floor(fraction/1e6)),pad(Math.floor(fraction/1000)%1000),pad(fraction%1000)]
 }
+// Same whole second as HH:MM:SS UTC. Start a fresh interval at each UTC midnight.
+export function dayTime(ms) {
+  const sec=Math.floor(ms/1000)
+  const elapsed=((sec%86400)+86400)%86400
+  return instant(EPOCH+elapsed*1000).slice(1,4)
+}
 export function clock(ms) {
   const sec = Math.max(0, Math.ceil(ms/1000))
   return [Math.floor(sec/3600), Math.floor(sec/60)%60, sec%60].map(v=>String(v).padStart(2,'0'))

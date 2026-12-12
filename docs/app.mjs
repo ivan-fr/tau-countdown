@@ -1,4 +1,4 @@
-import {pad,blocks,clock,instant,MICRO,draw,badge,phase,validSession,validUnits} from './tau.mjs'
+import {pad,blocks,clock,instant,dayTime,MICRO,draw,badge,phase,validSession,validUnits} from './tau.mjs'
 const $=id=>document.getElementById(id)
 const key='tau-countdown.session.v1'
 let frozen=false,mode='random',session,lastPhase,previousClock='',previousUtc=''
@@ -76,6 +76,7 @@ function stamp(offset){
   const [y,m,u]=instant(session.start,offset)
   return y+' · '+m+' <small>mTau</small> · '+u+' <small>µTau</small>'
 }
+const dayDigits=document.querySelectorAll('#tauDay b')
 const digits=['year','m','u','n','p','f'].map($)
 const hand=$('hand'),arc=$('arc'),bar=$('progress')
 for(let i=0;i<120;i++){
@@ -104,7 +105,11 @@ function render(t){
     arc.setAttribute('stroke-dasharray',pos+' 1')
   }
   const sec=Math.floor(t/1000)
-  if(sec!==previousUtc){$('utc').textContent=new Date(t).toISOString().slice(11,19);previousUtc=sec}
+  if(sec!==previousUtc){
+    $('utc').textContent=new Date(sec*1000).toISOString().slice(11,19)
+    dayTime(t).forEach((value,i)=>dayDigits[i].textContent=value)
+    previousUtc=sec
+  }
   const {offset,part,units,end}=phase(session,t)
   const left=Math.max(0,end-t)
   if(lastPhase!==offset){

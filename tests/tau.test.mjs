@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {MICRO,EPOCH,instant,phase,draw,blocks,validSession,clock} from '../docs/tau.mjs'
+import {MICRO,EPOCH,instant,dayTime,phase,draw,blocks,validSession,clock} from '../docs/tau.mjs'
 
 test('Tranches, zéro, valeurs extrêmes',()=>{
   assert.equal(blocks(0),'000 µTau')
@@ -48,5 +48,15 @@ test('Cycle 7-3, transitions exactes et reprise après veille',()=>{
     assert.equal(phase(s,cut).part,2)
     assert.equal(phase(s,cut).end,s.start+(count+1)*10*MICRO)
     assert.equal(phase(s,phase(s,cut).end).part,1)
+  }
+})
+test('Heure Tau depuis minuit UTC, synchronisée à la seconde',()=>{
+  const t=Date.UTC(2026,11,12,16,34,10)
+  assert.deepEqual(dayTime(t),['001','890','234'])
+  assert.deepEqual(dayTime(t+999.9),dayTime(t))
+  assert.deepEqual(dayTime(t+86400000),dayTime(t))
+  assert.deepEqual(dayTime(Date.UTC(2027,0,1)),['000','000','000'])
+  for(let sec=0;sec<86400;sec++){
+    assert.equal(BigInt(dayTime(sec*1000).join('')),BigInt(sec)*1000000000000n/31556926080n)
   }
 })

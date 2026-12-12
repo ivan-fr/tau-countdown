@@ -15,6 +15,9 @@ try {
   ensure(/^SESSION #[0-9A-F]{8}$/.test(txt('#badge')),'id')
   ensure(txt('#clock')!=='00:00:00','auto')
   for(const name of ['m','u','n','p','f'])ensure(/^\d{3}$/.test(txt('#'+name)),name)
+  const [hh,mm,ss]=txt('#utc').split(':').map(Number)
+  const units=String(BigInt(hh*3600+mm*60+ss)*1000000000000n/31556926080n).padStart(9,'0')
+  ensure(txt('#tauDay')===units.slice(0,3)+' mTau · '+units.slice(3,6)+' µTau · '+units.slice(6)+' nTau','UTC and Tau sync')
   const initial=state()
   await load()
   ensure(initial!==state(),'new draw on reload')
@@ -43,6 +46,8 @@ try {
   for(const width of [320,375,500,901,1150,390]){
     frame.width=width
     void frame.offsetWidth
+    const bounds=find('#tauDay').getBoundingClientRect()
+    ensure(bounds.left>=0 && bounds.right<=width && bounds.bottom<=find('header').getBoundingClientRect().bottom,'Tau time layout '+width)
     ensure(frame.contentDocument.documentElement.scrollWidth<=width,'overflow '+width)
   }
   report.textContent='PASS'

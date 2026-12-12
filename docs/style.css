@@ -125,3 +125,9 @@ body{overflow-x:clip}
 html{overflow-x:clip}
 .digits b{width:3ch;contain:layout paint;will-change:transform}
 #progress{will-change:transform}
+.tau-time{font:13px var(--mono);color:var(--muted);white-space:nowrap;margin-right:10px;border-left:1px solid #ffffff36;padding-left:22px}
+#tauDay b{color:var(--a);font-size:14px;font-weight:550}
+@media(max-width:780px){
+  header{height:92px;position:relative;padding-bottom:29px}
+  .tau-time{position:absolute;bottom:12px;right:0;left:0;padding:0;border:0;text-align:center;margin:0}
+}
