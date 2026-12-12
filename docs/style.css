@@ -131,3 +131,8 @@ html{overflow-x:clip}
   header{height:92px;position:relative;padding-bottom:29px}
   .tau-time{position:absolute;bottom:12px;right:0;left:0;padding:0;border:0;text-align:center;margin:0}
 }
+.enigma{display:inline-flex;font:600 11px var(--mono);letter-spacing:.13em;color:#ff8792;border:1px solid #ff465d66;background:#c924411a;padding:7px 10px;border-radius:6px;margin-left:19px}
+.enigma:hover{color:white;background:#981426}
+@media(max-width:930px) and (min-width:781px){.brand{font-size:21px}.tools{gap:7px}.tau-time{padding-left:12px;margin:0}.utc{margin:0}.enigma{margin-left:10px}}
+@media(max-width:520px){.enigma{font-size:10px;padding:5px;margin-left:8px;letter-spacing:.05em}.tools{gap:6px}}
+@media(max-width:405px){#full{display:none}.brand img{width:28px}.brand{font-size:18px}.utc{font-size:11px}}

@@ -14,6 +14,8 @@ jobs:
         run: |
           node --check docs/app.mjs
           node --check docs/sky.mjs
+          node --check docs/enigma/app.mjs
+          node --check docs/enigma/vision.mjs
           node --test tests/*.test.mjs
       - name: Browser controls, persistence and responsive layout
         run: |

@@ -8,7 +8,7 @@ const frame=document.querySelector('iframe'),report=document.querySelector('outp
 const find=s=>frame.contentDocument.querySelector(s)
 const txt=s=>find(s).textContent
 const ensure=(test,label)=>{if(!test)throw Error(label)}
-const load=()=>new Promise(resolve=>{frame.onload=resolve;frame.src='./'})
+const load=(url='./')=>new Promise(resolve=>{frame.onload=resolve;frame.src=url})
 const state=()=>[txt('#badge'),txt('#begin'),txt('#end'),txt('#duration')].join('/')
 try {
   await load()
@@ -17,7 +17,7 @@ try {
   for(const name of ['m','u','n','p','f'])ensure(/^\d{3}$/.test(txt('#'+name)),name)
   const [hh,mm,ss]=txt('#utc').split(':').map(Number)
   const units=String(BigInt(hh*3600+mm*60+ss)*1000000000000n/31556926080n).padStart(9,'0')
-  ensure(txt('#tauDay')===units.slice(0,3)+' mTau · '+units.slice(3,6)+' µTau · '+units.slice(6)+' nTau','UTC and Tau sync')
+  ensure(txt('#tauDay')===units.slice(0,3)+' mTau · '+units.slice(3,6)+' µTau · '+units.slice(6)+' nTau UTC','UTC and Tau sync')
   const initial=state()
   await load()
   ensure(initial!==state(),'new draw on reload')
@@ -49,6 +49,26 @@ try {
     const bounds=find('#tauDay').getBoundingClientRect()
     ensure(bounds.left>=0 && bounds.right<=width && bounds.bottom<=find('header').getBoundingClientRect().bottom,'Tau time layout '+width)
     ensure(frame.contentDocument.documentElement.scrollWidth<=width,'overflow '+width)
+  }
+  ensure(find('.enigma').getAttribute('href')==='enigma/','Enigma link')
+  await load('./enigma/')
+  ensure(frame.contentDocument.documentElement.lang==='en','English')
+  ensure(find('#triangle') && find('#rain'),'art')
+  for(const id of ['m','u','n']){
+    ensure(/^\d{3}$/.test(find('#'+id).getAttribute('aria-label')),'Tau digits '+id)
+    ensure(find('#'+id).querySelectorAll('svg').length===3,'digital display '+id)
+  }
+  for(const id of ['p','f'])ensure(/^\d{3}$/.test(txt('#'+id)),'fast digits')
+  ensure(find('#sound').getAttribute('aria-pressed')==='false','silent by default')
+  if(!find('#motion').hidden){
+    const paused=find('#motion').getAttribute('aria-pressed')
+    find('#motion').click()
+    ensure(find('#motion').getAttribute('aria-pressed')!==paused,'animation toggle')
+  }
+  for(const width of [320,390,780,1280]){
+    frame.width=width
+    void frame.offsetWidth
+    ensure(frame.contentDocument.documentElement.scrollWidth<=width,'Enigma overflow '+width)
   }
   report.textContent='PASS'
 }catch(e){report.textContent='FAIL '+e.message}

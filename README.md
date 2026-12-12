@@ -8,6 +8,10 @@ L’horloge affiche l’année Tau et cinq groupes de trois chiffres. Les tranch
 
 Dans l’en-tête, l’heure UTC et son équivalent Tau sont synchronisés à la seconde. La valeur Tau est la durée depuis minuit UTC tronquée au nTau. Par exemple, **16:34:10 UTC** correspond à **001 mTau · 890 µTau · 234 nTau**. Le cadran conserve l’Instant Tau continu.
 
+## [ENIGMA](https://ivan-fr.github.io/tau-countdown/enigma/)
+
+An English, Tau-only countdown to midnight in Paris on January 1, 2027 (23:00 UTC on December 31). The code rain shifts from gold and violet to red over the first minute of animation. Sound is opt-in. The animation can be paused independently of the countdown. At the deadline the five time blocks stop at zero.
+
 ## Sessions
 
 * À l’ouverture, une durée entière entre 015 et 250 µTau inclus est tirée dans le navigateur. Les deux bornes sont réglables de 001 à 1 000 µTau. Un tirage peut donner la même durée que le précédent.

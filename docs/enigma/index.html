@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070204">
+<title>ENIGMA · 2027 Tau Countdown</title>
+<meta name="description" content="A Tau Live countdown to midnight in Paris on January 1, 2027.">
+<link rel="icon" href="sigil.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header>
+<a href="../" aria-label="Back to Tau Live"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Tau Live</a>
+<div class="tools">
+<button id="sound" title="Ambient sound" aria-label="Ambient sound" aria-pressed="false">
+<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+</button>
+<button id="motion" title="Pause animation" aria-label="Pause animation" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="off" d="M8 5v14m8-14v14" stroke-width="3"/><path class="on" d="M7 5v14l11-7z"/></svg></button>
+<button id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div>
+</header>
+<main>
+<div class="vision" aria-hidden="true"><svg id="triangle" viewBox="0 0 360 292" fill="none">
+<defs>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="18" y2="90">
+ <stop stop-color="#a6ffda"/><stop offset=".35" stop-color="#17ec9e"/><stop offset=".61" stop-color="#12dca2"/>
+ <stop offset=".83" stop-color="#969bff"/><stop offset="1" stop-color="#cc89ff"/>
+</linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+ <stop stop-color="#fff4ba"/><stop offset=".31" stop-color="#ffb433"/><stop offset=".49" stop-color="#fff3bf"/><stop offset=".65" stop-color="#ffad28"/><stop offset=".89" stop-color="#ff8a0a"/><stop offset="1" stop-color="#ffde84"/>
+</linearGradient>
+<linearGradient id="glass" x2=".22" y2="1">
+ <stop stop-color="#ffa011" stop-opacity=".21"/><stop offset=".65" stop-color="#482508" stop-opacity=".12"/><stop offset="1" stop-color="#ffae20" stop-opacity=".12"/>
+</linearGradient>
+<path id="tri" d="M180 31 312 258H48Z"/>
+</defs>
+<use href="#tri" stroke="#ff9708" stroke-width="16" style="filter:blur(16px)" opacity=".67"/>
+<use href="#tri" stroke="#ff9e14" stroke-width="8" style="filter:blur(4px)"/>
+<use href="#tri" fill="url(#glass)" stroke="url(#edge)" stroke-width="4"/>
+<use href="#tri" stroke="#ffefbc" stroke-width="1.5" stroke-dasharray="27 106 23 72 8 51 9 228 49 121 32 78"/>
+</svg></div>
+<h1 aria-label="Enigma"><svg viewBox="0 0 634 80" aria-hidden="true">
+<defs><g id="letters" fill="currentColor" fill-rule="evenodd">
+<path d="M0 2h74l-7 9H0zm0 32h62l-7 9H10v25h64l-7 9H0z"/>
+<path d="M111 77V2h10l54 58V2h10v75h-10l-54-58v58z"/>
+<path d="M231 2h11v75h-11z"/>
+<path d="M304 2h65l-8 9h-52l-12 13v32l12 12h49V45h-29l8-9h31v41h-65l-17-17V20z"/>
+<path d="M411 77V2h10l36 43 36-43h10v75h-10V18l-36 43-36-43v59z"/>
+<path d="M539 77l42-75h10l42 75h-12l-35-64-35 64zm31-16 5-9h22l5 9z"/>
+</g></defs>
+<use href="#letters"/>
+</svg></h1>
+<div class="timer" role="timer" aria-label="Time remaining until midnight in Paris on January 1, 2027" aria-live="off">
+<div class="unit"><strong id="m">000</strong>mTau</div><i></i>
+<div class="unit"><strong id="u">000</strong>µTau</div><i></i>
+<div class="unit"><strong id="n">000</strong>nTau</div>
+</div>
+<div class="tau" aria-live="off"><b id="p">000</b> pTau <em>·</em> <b id="f">000</b> fTau</div>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
