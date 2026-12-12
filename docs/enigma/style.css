@@ -27,14 +27,15 @@ h1 svg{width:100%}
 h1:before,h1:after{content:"";position:absolute;height:2px;top:31%;left:-2%;width:105%;background:linear-gradient(90deg,transparent 3%,#040204 3% 15%,transparent 15% 34%,#060108 34% 55%,transparent 55% 81%,#080304 81% 100%);opacity:.9}
 h1:after{top:73%;transform:scaleX(-1);height:1px}
 .timer{width:var(--size);margin-top:clamp(35px,7vh,83px);justify-content:space-between;container-type:inline-size}
-.unit{display:grid;justify-items:center;gap:2.4cqw;letter-spacing:.14em;font-size:clamp(14px,2.4cqw,22px);color:#ddd0ee}
-.unit strong{display:flex;justify-content:center;color:#20eeaa;height:14.5cqw;width:28cqw;gap:1cqw;filter:drop-shadow(0 -3px 8px #10ffab59) drop-shadow(0 4px 7px #a966ff63)}
+.unit{display:grid;justify-items:center;gap:2.4cqw;letter-spacing:.14em;font-size:clamp(14px,2.4cqw,22px);color:#ffe2ad}
+.unit strong{display:flex;justify-content:center;color:#20eeaa;height:14.5cqw;width:28cqw;gap:1cqw;filter:drop-shadow(0 -3px 8px #10ffab59) drop-shadow(0 4px 7px #ff960e68)}
 .unit svg{width:8.5cqw;height:100%;fill:url(#metal) #20eeaa}
 .timer i{width:1.2cqw;aspect-ratio:1;border-radius:50%;background:#50fac0;margin-bottom:calc(2.4cqw + 1.4em);box-shadow:0 0 10px #00ec9f}
-.tau{gap:.65em;font-size:clamp(14px,2vh,20px);color:#c3a9dc;margin-top:clamp(32px,5.5vh,60px);letter-spacing:.03em}
+.tau{gap:.65em;font-size:clamp(14px,2vh,20px);color:#ffc061;margin-top:clamp(32px,5.5vh,60px);letter-spacing:.03em}
 .tau b{font-size:1.4em;color:#60f8bc;font-weight:500;contain:layout paint;width:3.1ch;will-change:transform}
-.tau em{color:#d39afa;font-style:normal}
-.tau:before,.tau:after{content:'';height:1px;width:min(9vw,100px);background:linear-gradient(90deg,transparent,#cf97f5);margin-right:8px}
+@supports (background-clip:text){.tau b{background:linear-gradient(180deg,#52ffc1 32%,#ffb433 81%);background-clip:text;color:transparent}}
+.tau em{color:#ffaf35;font-style:normal}
+.tau:before,.tau:after{content:'';height:1px;width:min(9vw,100px);background:linear-gradient(90deg,transparent,#ffae28);margin-right:8px}
 .tau:after{transform:rotate(180deg);margin:0 0 0 8px}
 .ended .timer{opacity:.68}
 @media(max-width:760px){
