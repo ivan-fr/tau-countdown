@@ -6,7 +6,7 @@
 
 L’horloge affiche l’année Tau et cinq groupes de trois chiffres. Les tranches rapides pTau et fTau peuvent être figées indépendamment de la session.
 
-Dans l’en-tête, l’heure UTC et son équivalent Tau sont synchronisés à la seconde. Sur cette ligne uniquement, **1 Tau = 1 jour UTC = 86 400 s**. La fraction du jour écoulée depuis minuit est tronquée au nTau. Par exemple, **12:46:54 UTC** correspond à **532 mTau · 569 µTau · 444 nTau UTC**. Le cadran conserve l’Instant Tau continu.
+Dans l’en-tête, l’heure UTC et son équivalent Tau sont synchronisés à la seconde. Sur cette ligne uniquement, **1 Tau = 1 jour UTC = 86 400 s**. La fraction du jour écoulée depuis minuit est tronquée au nTau. Par exemple, **12:46:54 UTC** correspond à **532 mTau · 569 µTau · 444 nTau UTC**. Sous l’année, le cadran de l’Instant Tau rappelle son échelle annuelle, **1 Tau = 1 an · 365,2422 jours**.
 
 ## [ENIGMA](https://ivan-fr.github.io/tau-countdown/enigma/)
 

@@ -1,4 +1,4 @@
-import {pad,blocks,clock,instant,dayTime,MICRO,draw,badge,phase,validSession,validUnits} from './tau.mjs'
+import {pad,blocks,clock,instant,dayTime,MICRO,draw,badge,phase,validSession,validUnits} from './tau.mjs?v=scales'
 const $=id=>document.getElementById(id)
 const key='tau-countdown.session.v1'
 let frozen=false,mode='random',session,lastPhase,previousClock='',previousUtc=''

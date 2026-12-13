@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tau Live · Instant Tau et compte à rebours</title>
 <meta name="description" content="L’Instant Tau en direct, de l’année aux femtotaus. Tirez une durée aléatoire ou choisissez votre compte à rebours.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=scales">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -43,9 +43,10 @@
 <circle id="arc" cx="250" cy="250" r="237" pathLength="1" stroke="url(#tint)" stroke-width="4" stroke-linecap="round" fill="none" transform="rotate(-90 250 250)"/>
 </svg>
 <div id="hand"><i></i></div>
-<div class="readout" role="timer" aria-label="Instant Tau" aria-live="off">
+<div class="readout" role="timer" aria-label="Instant Tau" aria-describedby="yearScale" aria-live="off">
 <h1><svg><use href="#pulse"/></svg> Instant Tau</h1>
 <div id="year">····</div>
+<small id="yearScale">1 Tau = 1 an · 365,2422 jours</small>
 <div class="digits">
 <div><b id="m">000</b>mTau</div><em>·</em>
 <div><b id="u">000</b>µTau</div><em>·</em>
@@ -91,5 +92,5 @@
 <p>Le mode Cycle 7-3 alterne ici 007 et 003 µTau. Chaque passage à zéro démarre l’intervalle suivant.</p>
 </dialog>
 <script type="module" src="sky.mjs"></script>
-<script type="module" src="app.mjs"></script>
+<script type="module" src="app.mjs?v=scales"></script>
 </body></html>

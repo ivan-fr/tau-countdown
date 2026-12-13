@@ -40,7 +40,8 @@ main{flex:1;display:grid;grid-template-columns:1fr minmax(410px,41%);align-items
 #hand i{position:absolute;left:50%;top:2.6%;transform:translate(-50%,-50%);width:2.2%;aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 7px 3px #4bfff5,0 0 20px 6px #38dfff9c}
 .readout{text-align:center;width:78%;font-variant-numeric:tabular-nums}
 h1{font-size:3cqw;font-weight:550;letter-spacing:.18em;text-transform:uppercase;display:flex;justify-content:center;align-items:center;gap:2cqw;color:var(--a);margin:0}
-#year{font-size:13.6cqw;font-weight:540;letter-spacing:-.05em;line-height:1.25;margin:1.8cqw 0 2.4cqw}
+#year{font-size:13.6cqw;font-weight:540;letter-spacing:-.05em;line-height:1.25;margin:1.2cqw 0 0}
+#yearScale{display:block;color:var(--muted);font:clamp(10px,2.7cqw,12px)/1.35 var(--mono);margin-bottom:3cqw}
 .digits{display:flex;align-items:flex-start;justify-content:center;gap:2cqw;color:var(--muted);font:3.1cqw var(--mono)}
 .digits b{display:block;font:500 9cqw/1.1 var(--mono);letter-spacing:-.045em;color:var(--a);margin-bottom:1.1cqw}
 .digits em{font:7cqw/1.1 var(--mono);color:#68859e}
