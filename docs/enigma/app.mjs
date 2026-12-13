@@ -33,59 +33,6 @@ function display(i,str){
     }
   }
 }
-let audio,volume
-function mute(){
-  if(!audio)return
-  const old=audio
-  volume.gain.setTargetAtTime(0,old.currentTime,.08)
-  setTimeout(()=>old.close(),550)
-  audio=null
-  $('sound').setAttribute('aria-pressed','false')
-}
-$('sound').onclick=()=>{
-  if(audio){mute();return}
-  if(finished)return
-  showMusic(false)
-  audio=new AudioContext()
-  volume=audio.createGain()
-  volume.gain.value=0;volume.connect(audio.destination)
-  for(const frequency of [55,55.55,82.4,110.2,165.4]){
-    const oscillator=audio.createOscillator()
-    oscillator.frequency.value=frequency;oscillator.connect(volume);oscillator.start()
-  }
-  volume.gain.setTargetAtTime(.034,audio.currentTime,.65)
-  $('sound').setAttribute('aria-pressed','true')
-}
-const music=$('music'),player=$('player')
-function showMusic(open){
-  if(open===!player.hidden)return
-  player.hidden=!open
-  music.setAttribute('aria-expanded',String(open))
-  music.title=open?'Close YouTube player':'Play HEXSTORM by LXZT on YouTube'
-  music.setAttribute('aria-label',music.title)
-  if(!open){
-    player.querySelector('iframe').remove()
-    return
-  }
-  mute()
-  const video=document.createElement('iframe')
-  video.title='LXZT – HEXSTORM (Slowed/Reverb) · YouTube'
-  video.referrerPolicy='strict-origin-when-cross-origin'
-  video.allow='autoplay; encrypted-media; fullscreen'
-  video.allowFullscreen=true
-  const track='N8RovtpUdUA'
-  const params=new URLSearchParams({playsinline:1,autoplay:1,loop:1,playlist:track})
-  video.src=`https://www.youtube-nocookie.com/embed/${track}?${params}`
-  player.append(video)
-}
-music.onclick=()=>showMusic(player.hidden)
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&!player.hidden){
-    showMusic(false)
-    music.focus()
-  }
-})
-if(!window.AudioContext)$('sound').hidden=true
 if(!document.fullscreenEnabled)$('full').hidden=true
 $('full').onclick=async()=>{
   try{
@@ -109,7 +56,7 @@ motion()
 function finish(){
   finished=true
   document.body.classList.add('ended')
-  mute();$('sound').hidden=true;$('motion').hidden=true
+  $('motion').hidden=true
 }
 function frame(t){
   if(finished)return
@@ -135,7 +82,6 @@ function anchorTime(){
 function tick(t){frame(t);if(!finished)requestAnimationFrame(tick)}
 addEventListener('resize',()=>{lastPaint=-Infinity;if(finished)paint(visual,1,true)})
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)mute()
-  else frame(performance.now())
+  if(!document.hidden)frame(performance.now())
 })
 tick(performance.now())
