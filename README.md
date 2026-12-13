@@ -6,7 +6,7 @@
 
 L’horloge affiche l’année Tau et cinq groupes de trois chiffres. Les tranches rapides pTau et fTau peuvent être figées indépendamment de la session.
 
-Dans l’en-tête, l’heure UTC et son équivalent Tau sont synchronisés à la seconde. La valeur Tau est la durée depuis minuit UTC tronquée au nTau. Par exemple, **16:34:10 UTC** correspond à **001 mTau · 890 µTau · 234 nTau**. Le cadran conserve l’Instant Tau continu.
+Dans l’en-tête, l’heure UTC et son équivalent Tau sont synchronisés à la seconde. Sur cette ligne uniquement, **1 Tau = 1 jour UTC = 86 400 s**. La fraction du jour écoulée depuis minuit est tronquée au nTau. Par exemple, **12:46:54 UTC** correspond à **532 mTau · 569 µTau · 444 nTau UTC**. Le cadran conserve l’Instant Tau continu.
 
 ## [ENIGMA](https://ivan-fr.github.io/tau-countdown/enigma/)
 
@@ -21,7 +21,7 @@ An English, Tau-only countdown to midnight in Paris on January 1, 2027 (23:00 UT
 
 ## Échelle et précision
 
-La durée fixe de [Tau-1000](https://doi.org/10.5281/zenodo.25119601) vaut 31 556 926,08 secondes par Tau. Le site choisit comme origine le 1ᵉʳ janvier 2000 à 00:00 UTC pour le début de l’année Tau 2000. Le temps écoulé suit l’horloge Unix du navigateur, sans comptage distinct des secondes intercalaires. Ce calendrier peut décaler le changement d’année par rapport au calendrier civil.
+Pour le cadran et les comptes à rebours, la durée fixe de [Tau-1000](https://doi.org/10.5281/zenodo.25119601) vaut 31 556 926,08 secondes par Tau. Le site choisit comme origine le 1ᵉʳ janvier 2000 à 00:00 UTC pour le début de l’année Tau 2000. Le temps écoulé suit l’horloge Unix du navigateur, sans comptage distinct des secondes intercalaires. Ce calendrier peut décaler le changement d’année par rapport au calendrier civil.
 
 Un µTau vaut 31,55692608 secondes. Un nTau dure environ 31,56 ms, un pTau 31,56 µs et un fTau 31,56 ns. Les groupes sont extraits par division entière à partir du temps fourni par le navigateur. L’affichage fonctionne par échantillonnage avec requestAnimationFrame. Sa fréquence dépend de l’écran, de la charge et de la visibilité de l’onglet. La résolution des chiffres affichés ne garantit pas la précision de l’horloge physique.
 

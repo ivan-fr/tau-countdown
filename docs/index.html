@@ -24,7 +24,8 @@
 <header><div class="brand"><img src="mark.svg" alt="" width="44" height="44">Tau <span>Live</span><a class="enigma" href="enigma/" aria-label="Enigma, compte à rebours vers 2027">ENIGMA</a></div>
 <div class="tools"><div class="utc"><i></i><time id="utc"></time> UTC</div>
 <div class="tau-time" title="Temps écoulé depuis minuit UTC, à la seconde affichée">
-<span id="tauDay" role="timer" aria-label="Heure Tau depuis minuit UTC" aria-live="off"><b>000</b> mTau · <b>000</b> µTau · <b>000</b> nTau UTC</span>
+<span id="tauDay" role="timer" aria-label="Fraction du jour depuis minuit UTC" aria-describedby="dayScale" aria-live="off"><b>000</b> mTau · <b>000</b> µTau · <b>000</b> nTau UTC</span>
+<small id="dayScale">1 Tau = 1 jour UTC · 86 400 s</small>
 </div>
 <button id="help" aria-label="Comprendre l’Instant Tau" title="Comprendre l’Instant Tau"><svg><use href="#info"/></svg></button>
 <button id="full" aria-label="Plein écran" title="Plein écran"><svg><use href="#expand"/></svg></button></div></header>
@@ -81,8 +82,8 @@
 </main>
 <footer><span>001 µTau ≈ 31,557 s</span><nav><a class="uniscan" href="https://uniscan.cc/brc20/%CF%84%C2%B3" target="_blank" rel="noopener noreferrer" aria-label="τ³ sur UniScan (nouvel onglet)"><b>τ³</b> UniScan <svg><use href="#arrow"/></svg></a><a href="https://ivan-fr.github.io/tau-1000/">Tau-1000 <svg><use href="#arrow"/></svg></a><a href="https://github.com/ivan-fr/tau-countdown">GitHub <svg><use href="#arrow"/></svg></a></nav></footer>
 <dialog id="about"><button id="close" aria-label="Fermer">×</button><h2>Lire l’Instant Tau</h2>
-<p>En haut, l’heure Tau convertit le temps écoulé depuis minuit UTC. Par exemple, 16:34:10 UTC donne 001 mTau · 890 µTau · 234 nTau, par troncature. Elle revient à zéro chaque jour. Le cadran central affiche l’Instant Tau continu.</p>
-<p>Un Tau vaut exactement 365,2422 jours de 86 400 secondes. Ici, l’année Tau 2000 commence le 1ᵉʳ janvier 2000 à minuit UTC. L’année Tau peut donc changer à une autre heure que l’année civile.</p>
+<p>En haut, 1 Tau représente une journée de 86 400 secondes. À minuit UTC, le compteur revient à zéro. À midi, il indique 500 mTau · 000 µTau · 000 nTau. La valeur est tronquée au nTau à chaque seconde UTC.</p>
+<p>Sur le cadran central et pour les durées, un Tau vaut exactement 365,2422 jours de 86 400 secondes. Ici, l’année Tau 2000 commence le 1ᵉʳ janvier 2000 à minuit UTC. L’année Tau peut donc changer à une autre heure que l’année civile.</p>
 <p>Chaque tranche comporte trois chiffres. Un mTau vaut 1 000 µTau. Après les nTau viennent les pTau et les fTau.</p>
 <p>Un nTau dure environ 31,56 ms, un pTau 31,56 µs et un fTau 31,56 ns. L’écran échantillonne l’horloge du navigateur à chaque image. Les derniers chiffres illustrent la conversion, sans garantir une précision nanoseconde.</p>
 <p>Le cercle suit le µTau en cours. Figer les deux dernières tranches laisse les autres et le décompte en direct.</p>

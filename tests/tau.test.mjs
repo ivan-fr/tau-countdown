@@ -51,12 +51,14 @@ test('Cycle 7-3, transitions exactes et reprise après veille',()=>{
   }
 })
 test('Heure Tau depuis minuit UTC, synchronisée à la seconde',()=>{
-  const t=Date.UTC(2026,11,12,16,34,10)
-  assert.deepEqual(dayTime(t),['001','890','234'])
+  const t=Date.UTC(2026,11,12,12,46,54)
+  assert.deepEqual(dayTime(t),['532','569','444'])
+  assert.deepEqual(dayTime(Date.UTC(2026,11,12,12)),['500','000','000'])
+  assert.deepEqual(dayTime(-1),['999','988','425'])
   assert.deepEqual(dayTime(t+999.9),dayTime(t))
   assert.deepEqual(dayTime(t+86400000),dayTime(t))
   assert.deepEqual(dayTime(Date.UTC(2027,0,1)),['000','000','000'])
   for(let sec=0;sec<86400;sec++){
-    assert.equal(BigInt(dayTime(sec*1000).join('')),BigInt(sec)*1000000000000n/31556926080n)
+    assert.equal(BigInt(dayTime(sec*1000).join('')),BigInt(sec)*1000000000n/86400n)
   }
 })

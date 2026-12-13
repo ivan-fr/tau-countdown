@@ -126,9 +126,10 @@ html{overflow-x:clip}
 .digits b{width:3ch;contain:layout paint;will-change:transform}
 #progress{will-change:transform}
 .tau-time{font:13px var(--mono);color:var(--muted);white-space:nowrap;margin-right:10px;border-left:1px solid #ffffff36;padding-left:22px}
+#dayScale{display:block;font-size:11px;line-height:14px;margin-top:3px}
 #tauDay b{color:var(--a);font-size:14px;font-weight:550}
 @media(max-width:780px){
-  header{height:92px;position:relative;padding-bottom:29px}
+  header{height:109px;position:relative;padding-bottom:46px}
   .tau-time{position:absolute;bottom:12px;right:0;left:0;padding:0;border:0;text-align:center;margin:0}
 }
 .enigma{display:inline-flex;font:600 11px var(--mono);letter-spacing:.13em;color:#ff8792;border:1px solid #ff465d66;background:#c924411a;padding:7px 10px;border-radius:6px;margin-left:19px}

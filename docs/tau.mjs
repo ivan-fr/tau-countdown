@@ -22,7 +22,9 @@ export function instant(ms,offset=0) {
 export function dayTime(ms) {
   const sec=Math.floor(ms/1000)
   const elapsed=((sec%86400)+86400)%86400
-  return instant(EPOCH+elapsed*1000).slice(1,4)
+  // The header alone uses one Tau per UTC day. Truncate to whole nTau.
+  const digits=String(BigInt(elapsed)*1000000000n/86400n).padStart(9,'0')
+  return [digits.slice(0,3),digits.slice(3,6),digits.slice(6)]
 }
 export function clock(ms) {
   const sec = Math.max(0, Math.ceil(ms/1000))
