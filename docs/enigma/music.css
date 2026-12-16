@@ -152,8 +152,11 @@ html:has(#deck[open]:not(.floating)){overflow:hidden}
 }
 @media(orientation:landscape) and (min-height:651px){
  body:has(.floating) main{
-  --room:calc(100vw - clamp(272px,24vw,356px) - 24px);
-  width:var(--room);justify-self:start;--size:min(92svh,930px,var(--room)*.91)
+  /* Center on the viewport. Shift only by the actual overlap with the dock. */
+  --dock:calc(clamp(272px,24vw,356px) + 24px + var(--right));
+  --room:calc(100vw - var(--dock));
+  --size:min(93svh,930px,var(--room)*.91);
+  padding-right:max(0px, var(--size) + 2 * var(--dock) - 100vw)
  }
  body:has(.floating) .vision{width:min(42svh,455px,var(--room)*.85)}
  body:has(.floating) .tau{width:min(540px,var(--room)*.94)}
