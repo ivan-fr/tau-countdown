@@ -8,12 +8,14 @@
 <meta name="description" content="A τ Live countdown to midnight in Paris on January 1, 2027.">
 <link rel="icon" href="sigil.svg">
 <link rel="stylesheet" href="style.css?v=local1">
+<link rel="stylesheet" href="music.css">
 </head>
 <body>
 <canvas id="rain" aria-hidden="true"></canvas>
 <header>
 <a href="../" aria-label="Back to τ Live"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span><b>τ</b> Live</span></a>
 <div class="tools">
+<button id="sound" title="Soundtrack" aria-label="Soundtrack" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg></button>
 <button id="motion" title="Pause animation" aria-label="Pause animation" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="off" d="M8 5v14m8-14v14" stroke-width="3"/><path class="on" d="M7 5v14l11-7z"/></svg></button>
 <button id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </div>
@@ -76,5 +78,19 @@
 </main>
 <a class="token" href="https://uniscan.cc/brc20/%CF%84%C2%B3" target="_blank" rel="noopener noreferrer" aria-label="View τ³ on UniScan (opens in a new tab)" title="τ³ on UniScan"><b>τ³</b><span>UniScan ↗</span></a>
 <script type="module" src="app.mjs?v=local1"></script>
+<dialog id="deck" aria-labelledby="deckTitle">
+ <div class="deckHead"><h2 id="deckTitle">Soundtrack</h2><div id="mini" aria-hidden="true"></div><button id="stop" aria-label="Close and stop music" title="Close and stop music">×</button></div>
+ <div class="console">
+  <div id="screen" hidden></div>
+  <div id="transport" hidden>
+   <button id="prev" aria-label="Previous track">‹</button>
+   <a id="watch" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+   <button id="next" aria-label="Next track">›</button>
+  </div>
+  <p id="hint">Select a track to load YouTube. Each track loops until you switch or close the player.</p>
+ </div>
+ <div class="tracks"><div id="reference"></div><h3>Ten selections</h3><div id="queue"></div></div>
+</dialog>
+<script type="module" src="music.mjs"></script>
 </body>
 </html>

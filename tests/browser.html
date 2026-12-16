@@ -67,7 +67,21 @@ try {
     ensure(find('#'+id).querySelectorAll('svg').length===3,'digital display '+id)
   }
   for(const id of ['p','f'])ensure(/^\d{3}$/.test(txt('#'+id)),'fast digits')
-  ensure(!find('#sound,#music,#player,audio,video,iframe'),'Enigma has no audio or player')
+  ensure(!find('audio,video,iframe') && !find('#deck').open,'Enigma starts silent')
+  find('#sound').click()
+  ensure(find('#deck').open && find('#queue').children.length===10 && find('#reference .track'),'soundtrack selection')
+  ensure(!find('audio,video,iframe'),'no player until a track is chosen')
+  for(const [width,height] of [[320,568],[844,390],[768,1024],[1024,768]]){
+    frame.width=width
+    frame.height=height
+    void frame.offsetWidth
+    const box=find('#deck').getBoundingClientRect()
+    ensure(box.width>0 && box.left>=0 && box.right<=width && box.top>=0 && box.bottom<=height,'soundtrack bounds '+width)
+    ensure(find('.tracks').scrollWidth<=find('.tracks').clientWidth,'track width '+width)
+  }
+  find('#stop').click()
+  ensure(!find('#deck').open,'close soundtrack')
+  frame.height=1220
   if(!find('#motion').hidden){
     const paused=find('#motion').getAttribute('aria-pressed')
     find('#motion').click()
