@@ -156,3 +156,14 @@ html:has(#deck[open]:not(.floating)){overflow:hidden}
  body:has(.floating) .vision{width:min(42svh,455px,var(--room)*.85)}
  body:has(.floating) .tau{width:min(540px,var(--room)*.94)}
 }
+
+#retry{color:var(--mint);border-color:#70e8c680}
+@media(max-width:739px),(max-height:650px){
+ .deckHead:has(#retry:not([hidden])){grid-template-columns:1fr repeat(3,44px)}
+ .deckHead:has(#retry:not([hidden])) #fold{grid-column:3}
+ .deckHead:has(#retry:not([hidden])) #stop{grid-column:4}
+ #retry{grid-area:1/2/3/3}
+}
+@media(max-width:410px){
+ .deckHead:has(#retry:not([hidden])) #mini{display:none}
+}

@@ -109,6 +109,16 @@ try {
     ensure(find('#grip span').textContent===(n?'Dark Beach':'HEXSTORM'),'mini title after transition')
     ensure(find('#watch').href.endsWith(ids[n]) && find('#screen iframe')===video,'keep player during playlist')
   }
+  let reloads=0,nextIndex=-1
+  const mock={getPlaylist:()=>ids,getPlaylistIndex:()=>0,getPlayerState:()=>-1,
+    getCurrentTime:()=>54,setLoop:value=>{loop=value},
+    loadPlaylist:()=>{reloads++},playVideoAt:n=>{nextIndex=n}}
+  events.onError({target:mock,data:5})
+  ensure(reloads===1 && !find('#retry').hidden,'mini player recovery')
+  events.onError({target:mock,data:5})
+  ensure(nextIndex===1 && find('#screen iframe')===video,'advance without losing floating player')
+  events.onAutoplayBlocked()
+  ensure(find('#retry').title==='Resume playback','manual resume fallback')
   const before=find('#deck').getBoundingClientRect()
   ensure(find('#deck').classList.contains('floating') && video.clientHeight>=200,'floating player')
   find('#grip').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}))

@@ -1,3 +1,4 @@
+import {monitor} from './recovery.mjs'
 const tracks = [
   ['N8RovtpUdUA','Lxzt','HEXSTORM','Slowed + Reverb'],
   ['ZnkLaYzbaLM','Mareux','The Perfect Girl','Slowed + Reverb'],
@@ -26,7 +27,15 @@ const rows = tracks.map(([,artist,title,mix='Slowed'],index)=>{
   return row
 })
 // The native YouTube playlist keeps advancing even when the controls are folded.
-let player, apiReady, syncTimer
+let player, apiReady, syncTimer, guard
+const retry=el('retry')
+function status(text){
+  retry.hidden=!text
+  retry.title=text
+  retry.setAttribute('aria-label',text)
+  retry.textContent=text==='Resume playback'?'▷':'↻'
+}
+retry.onclick=()=>play(active)
 function loadAPI(){
   if(window.YT?.Player)return Promise.resolve(window.YT)
   if(!apiReady)apiReady=new Promise(resolve=>{
@@ -52,11 +61,14 @@ function play(i) {
   const id=tracks[index][0]
   const order=player?.getPlaylist?.()||[]
   if(order.includes(id)){
+    guard?.select(order.indexOf(id))
     player.playVideoAt(order.indexOf(id))
     selectTrack(index,el('screen').firstElementChild)
     return
   }
   clearInterval(syncTimer)
+  guard=null
+  status('')
   player?.destroy()
   player=null
   const frame=document.createElement('iframe')
@@ -79,14 +91,22 @@ function play(i) {
       const n=tracks.findIndex(t=>t[0]===current)
       if(n>=0&&n!==active)selectTrack(n,frame)
     }
+    const health=guard=monitor(sequence,status)
+    function check(target,error){
+      if(!frame.isConnected||health!==guard||document.hidden||!navigator.onLine)return
+      sync(target)
+      health.tick(target,error)
+    }
     player=new YT.Player(frame,{events:{
       onReady({target}){
         if(!frame.isConnected)return
         target.setLoop(true)
         // The playlist index can change without another playback state event.
-        syncTimer=setInterval(()=>sync(target),1000)
+        syncTimer=setInterval(()=>check(target),1000)
       },
-      onStateChange({target}){sync(target)}
+      onStateChange({target}){sync(target)},
+      onError({target,data}){check(target,data)},
+      onAutoplayBlocked(){if(frame.isConnected)health.block()}
     }})
   })
 }
@@ -174,6 +194,8 @@ function stop(){
   deck.close()
   deck.classList.remove('floating')
   clearInterval(syncTimer)
+  guard=null
+  status('')
   player?.destroy()
   player=null
   el('screen').replaceChildren()
