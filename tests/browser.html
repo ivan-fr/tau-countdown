@@ -116,7 +116,7 @@ try {
   ensure(loop,'YouTube loop enabled')
   for(const n of [10,0]){
     events.onStateChange({data:-1,target:{getPlaylist:()=>ids,getPlaylistIndex:()=>n}})
-    ensure(find('#grip span').textContent===(n?'Dark Beach':'HEXSTORM'),'mini title after transition')
+    ensure(find('#grip span').textContent===(n?'snowfall':'HEXSTORM'),'mini title after transition')
     ensure(find('#watch').href.endsWith(ids[n]) && find('#screen iframe')===video,'keep player during playlist')
   }
   let reloads=0,nextIndex=-1

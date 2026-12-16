@@ -1,16 +1,16 @@
 import {monitor} from './recovery.mjs'
 const tracks = [
   ['N8RovtpUdUA','Lxzt','HEXSTORM','Slowed + Reverb'],
-  ['ZnkLaYzbaLM','Mareux','The Perfect Girl','Slowed + Reverb'],
-  ['e62M0YbkY-U','Lxzt','Apathetic'],
+  ['TnfQPspfD3w','VØJ, Narvent','Memory Reboot','Slowed'],
+  ['TM5WWEEuoQU','DVRST','Dream Space','Slowed + Reverb'],
   ['DTiHOO6lIs4','Lxzt','YVVN'],
-  ['Kii1mdfiX3Y','INTERWORLD','METAMORPHOSIS','Slowed + Reverb'],
-  ['8DM0fweRLLo','Hensonn','Sahara'],
-  ['S8-z26rBPLw','DVRST','Close Eyes','Slowed + Reverb'],
-  ['oDwQEHHw4Fs','Kordhell','Land of Fire','Slowed + Reverb'],
+  ['9GhSoW5MGKI','MoonDeity','NEON BLADE','Slowed + Reverb'],
+  ['25_5Acq0gFI','KSLV Noh','Override','Slowed + Reverb'],
+  ['cBSkVVh6JxU','Crystal Castles','Transgender','Slowed + Reverb'],
+  ['ZKensWMOdAw','Mr.Kitty','After Dark','Slowed + Reverb'],
   ['wW6L7GGW2Aw','Crystal Castles','Kerosene','Slowed + Reverb'],
   ['cLupeDNMauk','akiaura, LONOWN, STM','Sleepwalker'],
-  ['SNj9gm59Wc4','Pastel Ghost','Dark Beach','Slowed + Reverb']
+  ['9DMw0pa1rtM','Øneheart, reidenshi','snowfall','Slowed + Reverb']
 ]
 const el = id => document.getElementById(id)
 const deck = el('deck')
