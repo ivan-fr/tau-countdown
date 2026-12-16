@@ -47,6 +47,7 @@ document.addEventListener('fullscreenchange',()=>{
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
 let lastPaint=-Infinity,lastTime=0,visual=0,finished=false
 function motion(){
+  document.body.classList.toggle('paused',paused)
   const text=paused?'Resume animation':'Pause animation'
   $('motion').setAttribute('aria-pressed',String(paused))
   $('motion').setAttribute('aria-label',text);$('motion').title=text

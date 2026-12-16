@@ -9,10 +9,10 @@ function resize(){
   const scale=Math.min(1.5,devicePixelRatio)
   rain.width=w*scale;rain.height=h*scale;r.setTransform(scale,0,0,scale,0,0)
   const rand=randomSequence(1327)
-  const spacing=w<600?13:16
+  const spacing=w<600?14:18
   columns=Array.from({length:Math.ceil(w/spacing)},(_,i)=>({
     x:i*spacing+rand()*5,y:rand()*(h+440),speed:30+rand()*90,size:10+rand()*(spacing-9),
-    a:.38+rand()*.6,shade:rand()<.26?1:0,run:16+Math.floor(rand()*25),seed:Math.floor(rand()*997)
+    a:.38+rand()*.6,shade:rand()<.16?1:0,run:16+Math.floor(rand()*25),seed:Math.floor(rand()*997)
   }))
 }
 resize();addEventListener('resize',resize)
@@ -38,10 +38,29 @@ function cascade(t,heat){
     }
   }
 }
+// Fine embers around the dial. Their hue tracks the calendar just like the rain.
+const random=randomSequence(2027)
+const dust=Array.from({length:160},()=>[random(),random(),random(),random()])
+function embers(t,heat){
+  const dial=triangle.getBoundingClientRect()
+  const cx=dial.x+dial.width/2, cy=dial.y+dial.height*2/3
+  const spread=dial.width
+  r.fillStyle='rgb(255,'+Math.round(192-145*heat)+',76)'
+  for(const [a,b,c,d] of dust){
+    const x=cx+(a-.5)*spread*3.1
+    const y=cy+(((b+t*(d+1)/62000)%1)-.5)*spread*1.65
+    const distance=Math.hypot(x-cx,y-cy)/spread
+    if(distance<.44||distance>1.55)continue
+    r.globalAlpha=(.45+.35*Math.cos(c*23+t/1600))*(1.55-distance)*Math.sin(Math.PI*((b+t*(d+1)/62000)%1))
+    r.beginPath();r.arc(x,y,.4+c*.8,0,Math.PI*2);r.fill()
+  }
+  r.globalAlpha=1
+}
 const triangle=document.getElementById('triangle')
 export function paint(t,heat,done){
-  const light=done ? .36:.87+.11*Math.cos(t/920)+.02*Math.sin(t/86)
+  const light=done ? .55:.94+.06*Math.cos(t/1200)
   triangle.style.opacity=light
-  triangle.style.transform='translateY('+(done?0:Math.sin(t/1420)*4)+'px)'
+
   cascade(t,heat)
+  embers(t,heat)
 }
