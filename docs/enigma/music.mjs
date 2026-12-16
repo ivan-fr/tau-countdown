@@ -25,25 +25,63 @@ const rows = tracks.map(([,artist,title,mix='Slowed'],index)=>{
   el(index?'queue':'reference').append(row)
   return row
 })
-function play(i) {
-  active=(i+tracks.length)%tracks.length
-  const [id,artist,title]=tracks[active]
-  rows.forEach((row,n)=>row.setAttribute('aria-current',String(n===active)))
-  const frame=document.createElement('iframe')
-  el('fold').hidden=false
+// The native YouTube playlist keeps advancing even when the controls are folded.
+let player, apiReady
+function loadAPI(){
+  if(window.YT?.Player)return Promise.resolve(window.YT)
+  if(!apiReady)apiReady=new Promise(resolve=>{
+    window.onYouTubeIframeAPIReady=()=>resolve(window.YT)
+    const script=document.createElement('script')
+    script.src='https://www.youtube.com/iframe_api'
+    script.onerror=()=>{apiReady=null}
+    document.head.append(script)
+  })
+  return apiReady
+}
+function selectTrack(index,frame){
+  active=index
+  const [id,artist,title]=tracks[index]
+  rows.forEach((row,n)=>row.setAttribute('aria-current',String(n===index)))
   el('grip').querySelector('span').textContent=title
   frame.title=artist+' — '+title
+  el('watch').href='https://www.youtube.com/watch?v='+id
+  if(!floating())rows[index].scrollIntoView({block:'nearest'})
+}
+function play(i) {
+  const index=(i+tracks.length)%tracks.length
+  const id=tracks[index][0]
+  const order=player?.getPlaylist?.()||[]
+  if(order.includes(id)){
+    player.playVideoAt(order.indexOf(id))
+    selectTrack(index,el('screen').firstElementChild)
+    return
+  }
+  player?.destroy()
+  player=null
+  const frame=document.createElement('iframe')
+  const sequence=tracks.slice(index).concat(tracks.slice(0,index)).map(t=>t[0])
   frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
   frame.referrerPolicy='strict-origin-when-cross-origin'
-  frame.src='https://www.youtube.com/embed/'+id+'?playsinline=1&autoplay=1&loop=1&playlist='+id
-  el('watch').href='https://www.youtube.com/watch?v='+id
+  frame.src='https://www.youtube.com/embed/'+id+'?playsinline=1&autoplay=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'&loop=1&playlist='+sequence.join(',')
   el('screen').replaceChildren(frame)
-  el('screen').hidden=el('transport').hidden=false
+  el('screen').hidden=el('transport').hidden=el('fold').hidden=false
   el('hint').hidden=true
-  rows[active].scrollIntoView({block:'nearest'})
+  selectTrack(index,frame)
   deck.scrollTop=0
-  deck.querySelector(".console").scrollTop=0
+  deck.querySelector('.console').scrollTop=0
   el('watch').focus({preventScroll:true})
+  loadAPI().then(YT=>{
+    if(!frame.isConnected)return
+    player=new YT.Player(frame,{events:{
+      onReady({target}){if(frame.isConnected)target.setLoop(true)},
+      onStateChange({target,data}){
+        if(!frame.isConnected||data!==1)return
+        const current=target.getPlaylist()?.[target.getPlaylistIndex()]
+        const n=tracks.findIndex(t=>t[0]===current)
+        if(n>=0&&n!==active)selectTrack(n,frame)
+      }
+    }})
+  })
 }
 // Mirror the main clock without starting another timer.
 function mirror(){
@@ -128,6 +166,8 @@ function stop(){
   modal(false)
   deck.close()
   deck.classList.remove('floating')
+  player?.destroy()
+  player=null
   el('screen').replaceChildren()
   el('screen').hidden=el('transport').hidden=fold.hidden=true
   el('hint').hidden=false

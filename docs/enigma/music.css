@@ -100,12 +100,12 @@ html:has(#deck[open]:not(.floating)){overflow:hidden}
  inset:var(--y) auto auto var(--x);margin:0;padding:0;display:block;
  width:min(clamp(272px,24vw,356px),100vw - var(--left) - var(--right) - 20px);
  height:auto;max-height:none;overflow:visible;
- border:1px solid #d99a45a8;border-radius:14px 14px 1px 1px;
- background:linear-gradient(115deg,#231907,#070e10 72%);
- box-shadow:0 12px 40px #000b,0 0 20px #de94251a
+ border:0;border-radius:0;background:transparent;box-shadow:none
 }
 #deck.floating :is(.tracks,#mini,#transport,#deckTitle){display:none}
-#deck.floating .deckHead{display:flex;padding:2px 4px;gap:2px;background:none}
+#deck.floating .deckHead{display:flex;padding:2px 4px;gap:2px;background:none;text-shadow:0 1px 4px #000}
+#deck.floating .deckHead button{text-shadow:0 1px 4px #000,0 0 5px #000}
+#deck.floating #screen{box-shadow:0 0 0 1px #d99a4580,0 6px 18px #0006}
 #deck.floating .console{overflow:visible;max-height:none}
 #deck.floating #screen iframe{height:200px;aspect-ratio:auto}
 #deck.floating #grip{
