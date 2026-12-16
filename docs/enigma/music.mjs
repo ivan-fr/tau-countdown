@@ -26,7 +26,7 @@ const rows = tracks.map(([,artist,title,mix='Slowed'],index)=>{
   return row
 })
 // The native YouTube playlist keeps advancing even when the controls are folded.
-let player, apiReady
+let player, apiReady, syncTimer
 function loadAPI(){
   if(window.YT?.Player)return Promise.resolve(window.YT)
   if(!apiReady)apiReady=new Promise(resolve=>{
@@ -56,6 +56,7 @@ function play(i) {
     selectTrack(index,el('screen').firstElementChild)
     return
   }
+  clearInterval(syncTimer)
   player?.destroy()
   player=null
   const frame=document.createElement('iframe')
@@ -72,14 +73,20 @@ function play(i) {
   el('watch').focus({preventScroll:true})
   loadAPI().then(YT=>{
     if(!frame.isConnected)return
+    function sync(target){
+      if(!frame.isConnected)return
+      const current=target.getPlaylist()?.[target.getPlaylistIndex()]
+      const n=tracks.findIndex(t=>t[0]===current)
+      if(n>=0&&n!==active)selectTrack(n,frame)
+    }
     player=new YT.Player(frame,{events:{
-      onReady({target}){if(frame.isConnected)target.setLoop(true)},
-      onStateChange({target,data}){
-        if(!frame.isConnected||data!==1)return
-        const current=target.getPlaylist()?.[target.getPlaylistIndex()]
-        const n=tracks.findIndex(t=>t[0]===current)
-        if(n>=0&&n!==active)selectTrack(n,frame)
-      }
+      onReady({target}){
+        if(!frame.isConnected)return
+        target.setLoop(true)
+        // The playlist index can change without another playback state event.
+        syncTimer=setInterval(()=>sync(target),1000)
+      },
+      onStateChange({target}){sync(target)}
     }})
   })
 }
@@ -166,6 +173,7 @@ function stop(){
   modal(false)
   deck.close()
   deck.classList.remove('floating')
+  clearInterval(syncTimer)
   player?.destroy()
   player=null
   el('screen').replaceChildren()
