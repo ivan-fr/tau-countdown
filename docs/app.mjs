@@ -3,19 +3,38 @@ const $=id=>document.getElementById(id)
 const key='tau-countdown.session.v1'
 let frozen=false,mode='random',session,lastPhase,previousClock='',previousUtc=''
 const fields={}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function clearError(){
+  $('notice').textContent=''
+  for(const field of Object.values(fields)){
+    field.removeAttribute('aria-invalid')
+    field.setAttribute('aria-describedby','unitsHint')
+  }
+}
+function invalid(field,text){
+  field.setAttribute('aria-invalid','true')
+  field.setAttribute('aria-describedby','notice unitsHint')
+  $('notice').textContent=text
+  field.focus()
+}
+function read(field){
+  return /^\d{1,4}$/.test(field.value)?Number(field.value):NaN
+}
 function numberField(group,id,label,value){
   const box=document.createElement('div')
   box.className='field'
-  box.innerHTML='<label for="'+id+'">'+label+' (µTau)</label><div class="step"><button type="button" aria-label="Diminuer : '+label+'">−</button><input id="'+id+'" inputmode="numeric" maxlength="4" autocomplete="off"><button type="button" aria-label="Augmenter : '+label+'">+</button></div>'
+  box.innerHTML='<label for="'+id+'">'+label+' (µTau)</label><div class="step"><button type="button" aria-label="Diminuer : '+label+'">−</button><input id="'+id+'" inputmode="numeric" aria-describedby="unitsHint" required maxlength="4" autocomplete="off"><button type="button" aria-label="Augmenter : '+label+'">+</button></div>'
   $(group+'Fields').append(box)
   const input=$(id)
   fields[id]=input
   input.value=pad(value)
   input.onfocus=()=>input.select()
-  input.onblur=()=>{if(validUnits(Number(input.value)))input.value=pad(Number(input.value))}
+  input.oninput=clearError
+  input.onblur=()=>{if(validUnits(read(input)))input.value=pad(read(input))}
   const change=by=>{
-    input.value=pad(Math.min(1000,Math.max(1,(Number(input.value)||0)+by)))
-    $('notice').textContent=''
+    input.value=pad(Math.min(1000,Math.max(1,(read(input)||0)+by)))
+    clearError()
+    $('feedback').textContent=label+' : '+input.value+' microtaus'
   }
   box.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>change(i?1:-1))
   input.onkeydown=e=>{
@@ -50,27 +69,27 @@ function select(next){
   const [icon,label]={random:['shuffle','Nouveau tirage'],manual:['go','Lancer le compte à rebours'],cycle:['loop','Lancer le cycle 7-3']}[mode]
   $('actionLabel').textContent=label
   $('actionIcon').setAttribute('href','#'+icon)
-  $('notice').textContent=''
+  clearError()
 }
 select(session.mode)
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>select(b.dataset.mode))
-$('pin').onchange=()=>{$('notice').textContent='';save()}
+$('pin').onchange=()=>{clearError();save()}
 $('settings').onsubmit=e=>{
   e.preventDefault()
-  const read=id=>/^\d{1,4}$/.test(fields[id].value)?Number(fields[id].value):NaN
-  const min=mode==='random'?read('min'):session.min
-  const max=mode==='random'?read('max'):session.max
-  const manual=read('manual')
-  const error=$('notice')
-  if(![min,max,...(mode==='manual'?[manual]:[])].every(validUnits)){
-    error.textContent='Saisis un entier entre 001 et 1 000 µTau.';return
+  clearError()
+  const ids=mode==='manual'?['manual']:mode==='random'?['min','max']:[]
+  for(const id of ids){
+    if(!validUnits(read(fields[id])))return invalid(fields[id],'Saisis un entier entre 001 et 1 000 µTau.')
   }
-  if(min>max){error.textContent='Le minimum doit être inférieur ou égal au maximum.';return}
-  error.textContent=''
+  const min=mode==='random'?read(fields.min):session.min
+  const max=mode==='random'?read(fields.max):session.max
+  const manual=read(fields.manual)
+  if(min>max)return invalid(fields.min,'Le minimum doit être inférieur ou égal au maximum.')
   session=create(mode,min,max,manual)
   lastPhase=undefined
   if($('pin').checked)save()
   render(now())
+  $('feedback').textContent='Session '+session.id+' démarrée, '+session.units+' microtaus.'
 }
 function stamp(offset){
   const [y,m,u]=instant(session.start,offset)
@@ -94,6 +113,8 @@ function now(){
 }
 let arcStep=-1
 function render(t){
+  const sec=Math.floor(t/1000)
+  if(reduced.matches&&sec===previousUtc&&lastPhase!==undefined)return
   const values=instant(t)
   for(let i=0;i<(frozen?4:6);i++){
     if(digits[i].textContent!==values[i])digits[i].firstChild.data=values[i]
@@ -104,8 +125,10 @@ function render(t){
     arcStep=Math.floor(pos*250)
     arc.setAttribute('stroke-dasharray',pos+' 1')
   }
-  const sec=Math.floor(t/1000)
   if(sec!==previousUtc){
+    // A readable snapshot, separate from the rapidly changing graphical digits.
+    const units=['millitaus','microtaus','nanotaus','picotaus','femtotaus']
+    $('reading').textContent='Année '+values[0]+', '+digits.slice(1).map((v,i)=>v.textContent+' '+units[i]).join(', ')
     $('utc').textContent=new Date(sec*1000).toISOString().slice(11,19)
     dayTime(t).forEach((value,i)=>dayDigits[i].textContent=value)
     previousUtc=sec
@@ -113,6 +136,7 @@ function render(t){
   const {offset,part,units,end}=phase(session,t)
   const left=Math.max(0,end-t)
   if(lastPhase!==offset){
+    if(lastPhase!==undefined)$('feedback').textContent='Intervalle '+part+' du cycle, '+units+' microtaus.'
     $('badge').textContent='SESSION #'+session.id
     $('duration').textContent=blocks(units)
     $('begin').innerHTML=stamp(offset)
@@ -124,22 +148,43 @@ function render(t){
   if(previousClock!==Math.ceil(left/1000)){
     $('clock').innerHTML=clock(left).join('<span>:</span>')
     $('status').textContent=left?'Temps restant':'Échéance atteinte'
+    if(!left)$('feedback').textContent='Échéance atteinte.'
     previousClock=Math.ceil(left/1000)
   }
   bar.style.transform='scaleX('+Math.min(1,left/(units*MICRO))+')'
 }
-function frame(){render(now());requestAnimationFrame(frame)}
+let nextFrame, nextSecond
+function frame(){
+  render(now())
+  if(reduced.matches)nextSecond=setTimeout(frame,Math.max(20,1005-Date.now()%1000))
+  else nextFrame=requestAnimationFrame(frame)
+}
+function restart(){
+  clearTimeout(nextSecond)
+  cancelAnimationFrame(nextFrame)
+  previousUtc=''
+  frame()
+}
+reduced.addEventListener('change',restart)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){resetTime();render(now())}})
 addEventListener('pageshow',()=>render(now()))
 $('freeze').onclick=()=>{
   frozen=!frozen
+  previousUtc=''
+  render(now())
   $('freeze').setAttribute('aria-pressed',String(frozen))
   $('freezeLabel').textContent=frozen?'Reprendre pTau et fTau':'Figer pTau et fTau'
   $('freezeIcon').textContent=frozen?'▶':'Ⅱ'
 }
-$('help').onclick=()=>$('about').showModal()
+$('help').onclick=()=>{$('about').showModal();$('about').scrollTop=0}
+$('about').onclose=()=>$('help').focus({preventScroll:true})
 $('close').onclick=()=>$('about').close()
 $('about').onclick=e=>{if(e.target===$('about') && e.clientX<$('about').getBoundingClientRect().left)$('about').close()}
+document.addEventListener('fullscreenchange',()=>{
+  const text=document.fullscreenElement?'Quitter le plein écran':'Plein écran'
+  $('full').title=text
+  $('full').setAttribute('aria-label',text)
+})
 if(!document.fullscreenEnabled)$('full').hidden=true
 $('full').onclick=async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen()

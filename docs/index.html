@@ -2,16 +2,17 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tau Live · Instant Tau et compte à rebours</title>
 <meta name="description" content="L’Instant Tau en direct, de l’année aux femtotaus. Tirez une durée aléatoire ou choisissez votre compte à rebours.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=scales">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=access1">
 </head>
 <body>
+<a class="skip" href="#countTitle">Aller au compte à rebours</a>
 <canvas id="sky" aria-hidden="true"></canvas>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
 <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
-<symbol id="manual" viewBox="0 0 24 24"><path d="M4 7h3m4 0h9M4 17h9m4 0h3"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+<symbol id="manualIcon" viewBox="0 0 24 24"><path d="M4 7h3m4 0h9M4 17h9m4 0h3"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
 <symbol id="loop" viewBox="0 0 24 24"><path d="M20 9a8.5 8.5 0 0 0-15-3L3 9m0-5v5h5m-4 6a8.5 8.5 0 0 0 15 3l2-3m0 5v-5h-5"/></symbol>
 <symbol id="go" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
 <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c6-4 8 4 15 0v10c-7 4-9-4-15 0"/></symbol>
@@ -21,14 +22,14 @@
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
 <symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h6l3-9 4 18 3-9h6"/></symbol>
 </svg>
-<header><div class="brand"><img src="mark.svg" alt="" width="44" height="44">Tau <span>Live</span><a class="enigma" href="enigma/" aria-label="Enigma, compte à rebours vers 2027">ENIGMA</a></div>
+<header id="top"><div class="brand"><img src="mark.svg" alt="" width="44" height="44"><strong>Tau <span>Live</span></strong><a class="enigma" href="enigma/" aria-label="Enigma, compte à rebours vers 2027">ENIGMA</a></div>
 <div class="tools"><div class="utc"><i></i><time id="utc"></time> UTC</div>
 <div class="tau-time" title="Temps écoulé depuis minuit UTC, à la seconde affichée">
 <span id="tauDay" role="timer" aria-label="Fraction du jour depuis minuit UTC" aria-describedby="dayScale" aria-live="off"><b>000</b> mTau · <b>000</b> µTau · <b>000</b> nTau UTC</span>
 <small id="dayScale">1 Tau = 1 jour UTC · 86 400 s</small>
 </div>
-<button id="help" aria-label="Comprendre l’Instant Tau" title="Comprendre l’Instant Tau"><svg><use href="#info"/></svg></button>
-<button id="full" aria-label="Plein écran" title="Plein écran"><svg><use href="#expand"/></svg></button></div></header>
+<button id="help" aria-haspopup="dialog" aria-controls="about" aria-label="Comprendre l’Instant Tau" title="Comprendre l’Instant Tau"><svg aria-hidden="true"><use href="#info"/></svg></button>
+<button id="full" aria-label="Plein écran" title="Plein écran"><svg aria-hidden="true"><use href="#expand"/></svg></button></div></header>
 <main>
 <section id="live" aria-label="Horloge Tau">
 <div class="dial">
@@ -43,46 +44,49 @@
 <circle id="arc" cx="250" cy="250" r="237" pathLength="1" stroke="url(#tint)" stroke-width="4" stroke-linecap="round" fill="none" transform="rotate(-90 250 250)"/>
 </svg>
 <div id="hand"><i></i></div>
-<div class="readout" role="timer" aria-label="Instant Tau" aria-describedby="yearScale" aria-live="off">
-<h1><svg><use href="#pulse"/></svg> Instant Tau</h1>
-<div id="year">····</div>
+<div class="readout">
+<h1><svg aria-hidden="true"><use href="#pulse"/></svg> Instant Tau</h1>
+<span class="sr" id="reading" role="timer" aria-live="off"></span>
+<div id="year" aria-hidden="true">····</div>
 <small id="yearScale">1 Tau = 1 an · 365,2422 jours</small>
-<div class="digits">
+<div class="digits" aria-hidden="true">
 <div><b id="m">000</b>mTau</div><em>·</em>
 <div><b id="u">000</b>µTau</div><em>·</em>
 <div><b id="n">000</b>nTau</div></div>
-<div class="fast digits" id="fast">
+<div class="fast digits" id="fast" aria-hidden="true">
 <div><b id="p">000</b>pTau</div><em>·</em><div><b id="f">000</b>fTau</div></div>
 </div></div>
-<button id="freeze" aria-pressed="false"><span id="freezeIcon">Ⅱ</span><span id="freezeLabel">Figer pTau et fTau</span></button>
+<div class="dial-actions"><button id="freeze" aria-pressed="false"><span id="freezeIcon" aria-hidden="true">Ⅱ</span><span id="freezeLabel">Figer pTau et fTau</span></button><a href="#countTitle" class="jump">Décompte <span aria-hidden="true">↓</span></a></div>
 </section>
 <section class="panel" aria-labelledby="countTitle">
-<div class="heading"><h2 id="countTitle">Compte à rebours</h2><span id="badge"></span></div>
+<div class="heading"><h2 id="countTitle" tabindex="-1">Compte à rebours</h2><span id="badge"></span></div>
 <div class="modes" role="group" aria-label="Mode de la prochaine session">
-<button data-mode="random"><svg><use href="#shuffle"/></svg>Aléatoire</button>
-<button data-mode="manual"><svg><use href="#manual"/></svg>Manuel</button>
-<button data-mode="cycle"><svg><use href="#loop"/></svg>Cycle 7-3</button>
+<button data-mode="random"><svg aria-hidden="true"><use href="#shuffle"/></svg>Aléatoire</button>
+<button data-mode="manual"><svg aria-hidden="true"><use href="#manualIcon"/></svg>Manuel</button>
+<button data-mode="cycle"><svg aria-hidden="true"><use href="#loop"/></svg>Cycle 7-3</button>
 </div>
 <div class="counter"><div class="label" id="status">Temps restant</div>
-<div id="clock" role="timer" aria-live="off">00:00:00</div>
+<div id="clock" aria-labelledby="status" role="timer" aria-live="off">00:00:00</div>
 <div class="track"><div id="progress"></div></div>
 <div class="duration"><span id="sessionLabel">Durée tirée pour cette session</span><strong id="duration"></strong></div></div>
 <div class="times">
-<div><svg><use href="#start"/></svg>Début <span id="begin"></span></div>
-<div><svg><use href="#flag"/></svg>Fin estimée <span id="end"></span></div>
+<div><svg aria-hidden="true"><use href="#start"/></svg>Début <span id="begin"></span></div>
+<div><svg aria-hidden="true"><use href="#flag"/></svg>Fin estimée <span id="end"></span></div>
 </div>
-<form id="settings">
+<form id="settings" aria-label="Réglages de la prochaine session" novalidate>
+<span class="sr" id="unitsHint">Entier de 1 à 1 000 microtaus. Les flèches haut et bas modifient la valeur.</span>
 <div id="randomFields" class="fields"></div>
 <div id="manualFields" class="fields" hidden></div>
 <div id="cycleFields" hidden><b>007 µTau → 003 µTau</b><span>Deux intervalles alternés en boucle.</span></div>
 <div class="pin"><label for="pin">Figer la session dans ce navigateur</label><input id="pin" type="checkbox" role="switch"></div>
-<div id="notice" role="status"></div>
-<button id="launch" type="submit"><svg><use id="actionIcon" href="#shuffle"/></svg><span id="actionLabel">Nouveau tirage</span></button>
+<div id="notice" role="alert"></div>
+<div class="sr" id="feedback" role="status" aria-atomic="true"></div>
+<button id="launch" type="submit"><svg aria-hidden="true"><use id="actionIcon" href="#shuffle"/></svg><span id="actionLabel">Nouveau tirage</span></button>
 </form>
 </section>
 </main>
-<footer><span>001 µTau ≈ 31,557 s</span><nav><a class="uniscan" href="https://uniscan.cc/brc20/%CF%84%C2%B3" target="_blank" rel="noopener noreferrer" aria-label="τ³ sur UniScan (nouvel onglet)"><b>τ³</b> UniScan <svg><use href="#arrow"/></svg></a><a href="https://ivan-fr.github.io/tau-1000/">Tau-1000 <svg><use href="#arrow"/></svg></a><a href="https://github.com/ivan-fr/tau-countdown">GitHub <svg><use href="#arrow"/></svg></a></nav></footer>
-<dialog id="about"><button id="close" aria-label="Fermer">×</button><h2>Lire l’Instant Tau</h2>
+<footer><span>001 µTau ≈ 31,557 s</span><nav aria-label="Liens du projet"><a class="uniscan" href="https://uniscan.cc/brc20/%CF%84%C2%B3" target="_blank" rel="noopener noreferrer"><b>τ³</b> UniScan <span class="sr">(nouvel onglet)</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://ivan-fr.github.io/tau-1000/">Tau-1000 <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://github.com/ivan-fr/tau-countdown">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav></footer>
+<dialog id="about" aria-labelledby="helpTitle"><div class="help-head"><h2 id="helpTitle">Lire l’Instant Tau</h2><button id="close" aria-label="Fermer l’aide" autofocus>×</button></div>
 <p>En haut, 1 Tau représente une journée de 86 400 secondes. À minuit UTC, le compteur revient à zéro. À midi, il indique 500 mTau · 000 µTau · 000 nTau. La valeur est tronquée au nTau à chaque seconde UTC.</p>
 <p>Sur le cadran central et pour les durées, un Tau vaut exactement 365,2422 jours de 86 400 secondes. Ici, l’année Tau 2000 commence le 1ᵉʳ janvier 2000 à minuit UTC. L’année Tau peut donc changer à une autre heure que l’année civile.</p>
 <p>Chaque tranche comporte trois chiffres. Un mTau vaut 1 000 µTau. Après les nTau viennent les pTau et les fTau.</p>
@@ -92,5 +96,5 @@
 <p>Le mode Cycle 7-3 alterne ici 007 et 003 µTau. Chaque passage à zéro démarre l’intervalle suivant.</p>
 </dialog>
 <script type="module" src="sky.mjs"></script>
-<script type="module" src="app.mjs?v=scales"></script>
+<script type="module" src="app.mjs?v=access1"></script>
 </body></html>
