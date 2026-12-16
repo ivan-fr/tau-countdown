@@ -6,7 +6,6 @@ const tracks = [
   ['DTiHOO6lIs4','Lxzt','YVVN'],
   ['9GhSoW5MGKI','MoonDeity','NEON BLADE','Slowed + Reverb'],
   ['25_5Acq0gFI','KSLV Noh','Override','Slowed + Reverb'],
-  ['fHFJtp9dcYY','Portwave','Shadow Lady','Slowed + Reverb'],
   ['ZKensWMOdAw','Mr.Kitty','After Dark','Slowed + Reverb'],
   ['l4utYNcIw68','Pastel Ghost','Silhouette','Slowed + Reverb'],
   ['cLupeDNMauk','akiaura, LONOWN, STM','Sleepwalker'],

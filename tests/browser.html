@@ -79,7 +79,7 @@ try {
   ensure(/millitau|complete/.test(txt('#spoken')),'spoken countdown')
   find('#sound').click()
   ensure(frame.contentDocument.activeElement===find('#stop') && find('#sound').getAttribute('aria-expanded')==='true','focus enters playlist')
-  ensure(find('#deck').open && find('#queue').children.length===10 && find('#reference .track'),'soundtrack selection')
+  ensure(find('#deck').open && find('#queue').children.length===9 && find('#reference .track'),'soundtrack selection')
   ensure(!find('audio,video,iframe'),'no player until a track is chosen')
   for(const [width,height] of [[320,568],[844,390],[768,1024],[1024,768]]){
     frame.width=width
@@ -111,10 +111,10 @@ try {
   find('#fold').click()
   const params=new URL(video.src).searchParams
   const ids=params.get('playlist').split(',')
-  ensure(ids.length===11 && new Set(ids).size===11 && params.get('loop')==='1','loop all tracks')
+  ensure(ids.length===10 && new Set(ids).size===ids.length && params.get('loop')==='1','loop all tracks')
   events.onReady({target:{setLoop:value=>{loop=value}}})
   ensure(loop,'YouTube loop enabled')
-  for(const n of [10,0]){
+  for(const n of [ids.length-1,0]){
     events.onStateChange({data:-1,target:{getPlaylist:()=>ids,getPlaylistIndex:()=>n}})
     ensure(find('#grip span').textContent===(n?'snowfall':'HEXSTORM'),'mini title after transition')
     ensure(find('#watch').href.endsWith(ids[n]) && find('#screen iframe')===video,'keep player during playlist')
