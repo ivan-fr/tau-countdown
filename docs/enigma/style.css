@@ -96,3 +96,29 @@ main{padding:3svh 0 5svh}
  .vision{width:calc(var(--usable)*.33)}
  .divider,.tau{margin:2svh 0}
 }
+
+.tokenSlot{display:contents}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:is(a,button):focus-visible{outline:3px solid #fff3bd;outline-offset:2px;box-shadow:0 0 0 5px #071413}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+}
+@media(prefers-contrast:more){
+ #rain{opacity:.35}
+ .unit,.tau b,.tau em,a,button{color:#fff7d9}
+ button,.token{border-color:currentColor}
+}
+@media(forced-colors:active){
+ #rain,body::before,body::after{display:none}
+ .unit svg{fill:CanvasText}
+ h1 svg{color:CanvasText}
+ .timer i,.divider span{background:CanvasText}
+ :is(a,button):focus-visible{outline-color:Highlight}
+}
+@media(orientation:landscape) and (max-width:380px){
+ header a{gap:0;justify-content:center}
+ header a svg{display:none}
+ header a span{font-size:0}
+ .tools{gap:0}
+ .token{justify-self:start;margin-left:62px}
+}

@@ -63,12 +63,14 @@ try {
   ensure(find('#triangle') && find('#rain'),'art')
   ensure(find('.token b').innerText==='τ³','lowercase tau on UniScan link')
   for(const id of ['m','u','n']){
-    ensure(/^\d{3}$/.test(find('#'+id).getAttribute('aria-label')),'Tau digits '+id)
+    ensure(/^\d{3}$/.test(find('#'+id).dataset.value),'Tau digits '+id)
     ensure(find('#'+id).querySelectorAll('svg').length===3,'digital display '+id)
   }
   for(const id of ['p','f'])ensure(/^\d{3}$/.test(txt('#'+id)),'fast digits')
   ensure(!find('audio,video,iframe') && !find('#deck').open,'Enigma starts silent')
+  ensure(/millitau|complete/.test(txt('#spoken')),'spoken countdown')
   find('#sound').click()
+  ensure(frame.contentDocument.activeElement===find('#stop') && find('#sound').getAttribute('aria-expanded')==='true','focus enters playlist')
   ensure(find('#deck').open && find('#queue').children.length===10 && find('#reference .track'),'soundtrack selection')
   ensure(!find('audio,video,iframe'),'no player until a track is chosen')
   for(const [width,height] of [[320,568],[844,390],[768,1024],[1024,768]]){
@@ -123,10 +125,15 @@ try {
   ensure(find('#deck').classList.contains('floating') && video.clientHeight>=200,'floating player')
   find('#grip').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}))
   ensure(find('#deck').getBoundingClientRect().left<before.left,'move floating player')
+  find('#grip').click()
+  ensure(find('#deck').getBoundingClientRect().left<before.left-20,'corner switch without dragging')
+  find('#grip').dispatchEvent(new KeyboardEvent('keydown',{key:'Home'}))
+  ensure(find('#deck').getBoundingClientRect().left===before.left,'restore default corner')
   find('#fold').click()
   ensure(!find('#deck').classList.contains('floating') && find('#screen iframe')===video,'keep player on expand')
   find('#stop').click()
   ensure(!find('#deck').open && !find('#screen iframe'),'close soundtrack')
+  ensure(frame.contentDocument.activeElement===find('#sound'),'return focus to soundtrack button')
   frame.height=1220
   if(!find('#motion').hidden){
     const paused=find('#motion').getAttribute('aria-pressed')

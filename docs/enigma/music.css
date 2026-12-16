@@ -167,3 +167,68 @@ html:has(#deck[open]:not(.floating)){overflow:hidden}
 @media(max-width:410px){
  .deckHead:has(#retry:not([hidden])) #mini{display:none}
 }
+
+/* Flexible type, touch spacing, and a distinct selected row even without colour. */
+.track strong{font-size:.9375rem;line-height:1.35}
+.track span span,#watch,#hint{font-size:.8125rem;line-height:1.5}
+.track span{min-width:0}
+.track small,#deck h3{font-size:.6875rem}
+.track{padding-block:11px;scroll-margin-block:4px}
+.track[aria-current=true] i{font-size:0}
+.track[aria-current=true] i::before{content:'▶';font-size:1rem}
+#deck .track:focus-visible{outline-offset:-3px}
+#deck .deckHead{min-width:0}
+#deck .deckHead button{flex-shrink:0}
+#deck .deckHead #grip{flex-shrink:1;min-width:44px}
+#deck #deckTitle{overflow-wrap:anywhere;letter-spacing:.15em}
+#deck.floating #grip span{font-size:.875rem}
+#deck.floating #grip:focus-visible{background:#121310}
+#deck .tracks{scrollbar-gutter:stable;scrollbar-color:#ad8956 #0e1010}
+#deck:not(.floating) .tracks{border-top:1px solid #e8ba7233;padding-top:10px}
+#deck:not(.floating) #transport{margin-block:5px}
+@media(min-width:740px) and (min-height:651px){
+ :root{--panel:clamp(350px,42vw,450px)}
+ #deck[open]:not(.floating){padding-inline:clamp(12px,1.5vw,22px)}
+}
+@media(max-width:739px),(max-height:650px){
+ #deck:not(.floating) #deckTitle{font-size:.75rem}
+ #deck:not(.floating) .deckHead{column-gap:5px}
+ #deck:not(.floating) #mini{font-size:clamp(.6875rem,3.8vw,.9rem)}
+}
+@media(max-width:460px){
+ #deck:not(.floating) .track{gap:5px;grid-template-columns:24px minmax(0,1fr) 16px}
+ #deck:not(.floating) .tracks{padding-inline:1px}
+ #deck:not(.floating) .deckHead{grid-template-columns:minmax(0,1fr) auto auto}
+ #mini{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-height:650px) and (orientation:landscape) and (min-width:461px){
+ #deck[open]:not(.floating){grid-template-columns:minmax(200px,1fr) minmax(0,1fr)}
+ #deck:not(.floating) #transport{margin:1px 0}
+ #deck:not(.floating) .tracks{padding-top:2px}
+}
+@media(orientation:landscape) and (max-width:460px),(max-height:445px) and (orientation:portrait){
+ #deck[open]:not(.floating){display:block;overflow:auto;scroll-padding-top:60px}
+ #deck:not(.floating) .deckHead{position:sticky;top:0;background:#100f0a}
+ #deck:not(.floating) .console,#deck:not(.floating) .tracks{max-height:none;overflow:visible}
+}
+@media(max-height:310px){
+ #safeBounds{inset:var(--top) var(--right) var(--bottom) var(--left)}
+ #deck.floating .deckHead{padding:0}
+}
+@media(prefers-contrast:more){
+ #deck .track span span,#deck #hint{color:#fff}
+ #deck .track[aria-current=true]{border:2px solid currentColor}
+}
+@media(forced-colors:active){
+ #deck .track[aria-current=true]{outline:2px solid Highlight;outline-offset:-4px}
+}
+/* At very high zoom, stack the player rather than covering the timer. */
+@media(orientation:landscape) and (max-width:460px){
+ body:has(.floating){grid-template-rows:44px auto 248px;align-content:start}
+ body:has(.floating) main{display:flex;--size:90vw;padding:12px 0}
+ body:has(.floating) .vision{display:none}
+ body:has(.floating) .timer{width:var(--size)}
+ body:has(.floating) .tau{margin-top:10px}
+ #safeBounds{position:absolute}
+ #deck.floating[open]{position:absolute;width:min(94vw,340px)}
+}

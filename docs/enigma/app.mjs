@@ -19,8 +19,8 @@ function digit(value){
 }
 const digits=['m','u','n'].map($)
 function display(i,str){
-  if(digits[i].getAttribute('aria-label')===str)return
-  digits[i].setAttribute('aria-label',str)
+  if(digits[i].dataset.value===str)return
+  digits[i].dataset.value=str
   const container=digits[i]
   if(container.children.length!==str.length){
     container.replaceChildren(...Array.from(str,digit))
@@ -44,7 +44,9 @@ document.addEventListener('fullscreenchange',()=>{
   const text=document.fullscreenElement?'Exit full screen':'Full screen'
   $('full').title=text;$('full').setAttribute('aria-label',text)
 })
-let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let paused=reduced.matches, lastSecond=-1
+reduced.addEventListener('change',e=>{paused=e.matches;motion();lastPaint=-Infinity})
 let lastPaint=-Infinity,lastTime=0,visual=0,finished=false
 function motion(){
   document.body.classList.toggle('paused',paused)
@@ -63,6 +65,14 @@ function frame(t){
   if(finished)return
   const now=anchorTime()
   const {ended,tau}=remaining(now)
+  // Expose one readable snapshot without flooding assistive technology.
+  const second=Math.floor(now/1000)
+  if(ended||second!==lastSecond){
+    $('spoken').textContent=ended?'Countdown complete':tau.map((v,i)=>
+      v+' '+['millitau','microtau','nanotau','picotau','femtotau'][i]).join(', ')
+  }
+  if(paused&&!ended&&lastSecond===second&&lastPaint>=0)return
+  lastSecond=second
   for(let i=0;i<3;i++)display(i,tau[i])
   $('p').firstChild.data=tau[3]
   $('f').firstChild.data=tau[4]

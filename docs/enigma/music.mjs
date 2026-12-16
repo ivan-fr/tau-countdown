@@ -30,6 +30,9 @@ const rows = tracks.map(([,artist,title,mix='Slowed'],index)=>{
 let player, apiReady, syncTimer, guard
 const retry=el('retry')
 function status(text){
+  if(retry.hidden&&!text)return
+  if(text&&retry.title!==text)el('announcement').textContent=text
+  if(!text&&document.activeElement===retry)el('fold').focus({preventScroll:true})
   retry.hidden=!text
   retry.title=text
   retry.setAttribute('aria-label',text)
@@ -53,8 +56,11 @@ function selectTrack(index,frame){
   rows.forEach((row,n)=>row.setAttribute('aria-current',String(n===index)))
   el('grip').querySelector('span').textContent=title
   frame.title=artist+' — '+title
+  el('grip').setAttribute('aria-label',title+' — Move player')
+  el('announcement').textContent='Selected: '+frame.title
+  el('watch').setAttribute('aria-label','YouTube ↗ '+title+' (opens in a new tab)')
   el('watch').href='https://www.youtube.com/watch?v='+id
-  if(!floating())rows[index].scrollIntoView({block:'nearest'})
+  if(!floating()&&!deck.querySelector('.tracks :focus'))rows[index].scrollIntoView({block:'nearest'})
 }
 function play(i) {
   const index=(i+tracks.length)%tracks.length
@@ -82,7 +88,7 @@ function play(i) {
   selectTrack(index,frame)
   deck.scrollTop=0
   deck.querySelector('.console').scrollTop=0
-  el('watch').focus({preventScroll:true})
+  if(!floating())el('fold').focus({preventScroll:true})
   loadAPI().then(YT=>{
     if(!frame.isConnected)return
     function sync(target){
@@ -113,22 +119,23 @@ function play(i) {
 // Mirror the main clock without starting another timer.
 function mirror(){
   el('mini').textContent=['m','u','n'].map((id,i)=>
-    el(id).getAttribute('aria-label')+[' mτ',' µτ',' nτ'][i]).join(' · ')
+    el(id).dataset.value+[' mτ',' µτ',' nτ'][i]).join(' · ')
 }
 const observer=new MutationObserver(mirror)
 // Keep the same iframe attached and visible across both layouts.
 const grip=el('grip'), fold=el('fold')
 const floating=()=>deck.classList.contains('floating')
-const background=document.querySelectorAll('body > header,body > main,body > .token')
+const background=document.querySelectorAll('body > header,body > main,body > .tokenSlot')
 function modal(on){
   for(const node of background)node.inert=on
+  el('sound').setAttribute('aria-expanded',String(on))
   deck.setAttribute('aria-modal',String(on))
   if(on){
     mirror()
-    observer.observe(el('n'),{attributes:true,attributeFilter:['aria-label']})
+    observer.observe(el('n'),{attributes:true,attributeFilter:['data-value']})
   }else observer.disconnect()
 }
-let position=null, drag=null
+let position=null, drag=null, moved=false
 function limits(){
   const b=el('safeBounds').getBoundingClientRect()
   return {x:b.left,y:b.top,w:Math.max(0,b.width-deck.offsetWidth),h:Math.max(0,b.height-deck.offsetHeight)}
@@ -152,14 +159,27 @@ function move(x,y){
 grip.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return
   const rect=deck.getBoundingClientRect()
-  drag={id:e.pointerId,x:e.clientX-rect.x,y:e.clientY-rect.y}
+  moved=false
+  drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX-rect.x,y:e.clientY-rect.y}
   grip.setPointerCapture(e.pointerId)
 }
 grip.onpointermove=e=>{
-  if(drag?.id===e.pointerId)move(e.clientX-drag.x,e.clientY-drag.y)
+  if(drag?.id!==e.pointerId)return
+  if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>5)moved=true
+  if(moved)move(e.clientX-drag.x,e.clientY-drag.y)
 }
 grip.onlostpointercapture=()=>{drag=null}
+// A tap or Enter cycles through the four corners without requiring a drag.
+grip.onclick=e=>{
+  if(moved&&e.detail){moved=false;return}
+  const b=limits(), rect=deck.getBoundingClientRect()
+  const right=rect.left>b.x+b.w/2, bottom=rect.top>b.y+b.h/2
+  position={x:Number(!bottom),y:Number(right)}
+  restore()
+  el('announcement').textContent='Player moved '+(position.y?'bottom':'top')+' '+(position.x?'right':'left')
+}
 grip.onkeydown=e=>{
+  if(e.key==='Home'){e.preventDefault();position=null;restore();return}
   const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
   if(!delta)return
   e.preventDefault()
@@ -175,6 +195,7 @@ function setFloating(on){
   fold.title=on?'Open playlist':'Minimize player'
   fold.setAttribute('aria-label',fold.title)
   deck.setAttribute('aria-labelledby',on?'grip':'deckTitle')
+  el('sound').title=on?'Open playlist':'Soundtrack'
   if(on)restore()
   else if(active>=0)rows[active].scrollIntoView({block:'nearest'})
   fold.focus({preventScroll:true})
@@ -192,6 +213,8 @@ el('next').onclick=()=>play(active+1)
 function stop(){
   modal(false)
   deck.close()
+  el('announcement').textContent=''
+  el('sound').title='Soundtrack'
   deck.classList.remove('floating')
   clearInterval(syncTimer)
   guard=null
@@ -211,8 +234,28 @@ function stop(){
 }
 el('stop').onclick=stop
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&deck.open){
+  if(!deck.open||e.defaultPrevented)return
+  if(e.key==='Tab'&&!floating()){
+    const items=[...deck.querySelectorAll('button,a[href],iframe')].filter(n=>n.getClientRects().length)
+    const edge=e.shiftKey?items[0]:items.at(-1)
+    if(document.activeElement===edge){
+      e.preventDefault()
+      const destination=e.shiftKey?items.at(-1):items[0]
+      destination.focus()
+    }
+  }
+  if(e.key==='Escape'){
     if(active>=0&&!floating())setFloating(true)
     else stop()
+  }
+})
+
+// Keep a keyboard user’s current control visible even after manual positioning.
+document.addEventListener('focusin',e=>{
+  if(!floating()||deck.contains(e.target)||!e.target.matches(':focus-visible'))return
+  const a=e.target.getBoundingClientRect(), b=deck.getBoundingClientRect()
+  if(a.right>b.left&&a.left<b.right&&a.top<b.bottom&&a.bottom>b.top){
+    position={x:Number(a.left<innerWidth/2),y:Number(a.top<innerHeight/2)}
+    restore()
   }
 })

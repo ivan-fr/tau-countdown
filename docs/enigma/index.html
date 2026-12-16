@@ -15,7 +15,7 @@
 <header>
 <a href="../" aria-label="Back to τ Live"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span><b>τ</b> Live</span></a>
 <div class="tools">
-<button id="sound" title="Soundtrack" aria-label="Soundtrack" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg></button>
+<button id="sound" title="Soundtrack" aria-label="Soundtrack" aria-haspopup="dialog" aria-controls="deck" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg></button>
 <button id="motion" title="Pause animation" aria-label="Pause animation" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="off" d="M8 5v14m8-14v14" stroke-width="3"/><path class="on" d="M7 5v14l11-7z"/></svg></button>
 <button id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </div>
@@ -70,17 +70,20 @@
 </svg></h1>
 <div class="divider" aria-hidden="true"><span></span></div>
 <div class="timer" role="timer" aria-label="Time remaining until midnight in Paris on January 1, 2027" aria-live="off">
-<div class="unit"><strong id="m">000</strong>mτ</div><i></i>
-<div class="unit"><strong id="u">000</strong>µτ</div><i></i>
-<div class="unit"><strong id="n">000</strong>nτ</div>
+<span id="spoken" class="sr"></span>
+<div class="unit" aria-hidden="true"><strong id="m">000</strong>mτ</div><i></i>
+<div class="unit" aria-hidden="true"><strong id="u">000</strong>µτ</div><i></i>
+<div class="unit" aria-hidden="true"><strong id="n">000</strong>nτ</div>
 </div>
-<div class="tau" aria-live="off"><b id="p">000</b> pτ <em>·</em> <b id="f">000</b> fτ</div>
+<div class="tau" aria-hidden="true"><b id="p">000</b> pτ <em>·</em> <b id="f">000</b> fτ</div>
 </main>
-<a class="token" href="https://uniscan.cc/brc20/%CF%84%C2%B3" target="_blank" rel="noopener noreferrer" aria-label="View τ³ on UniScan (opens in a new tab)" title="τ³ on UniScan"><b>τ³</b><span>UniScan ↗</span></a>
+<nav class="tokenSlot" aria-label="Token"><a class="token" href="https://uniscan.cc/brc20/%CF%84%C2%B3" target="_blank" rel="noopener noreferrer" title="τ³ on UniScan"><b>τ³</b><span aria-hidden="true">UniScan ↗</span><small class="sr"> UniScan (opens in a new tab)</small></a></nav>
 <script type="module" src="app.mjs?v=local1"></script>
 <div id="safeBounds" aria-hidden="true"></div>
 <dialog id="deck" aria-labelledby="deckTitle">
- <div class="deckHead"><h2 id="deckTitle">Soundtrack</h2><div id="mini" aria-hidden="true"></div><button id="grip" aria-label="Move player with arrow keys or drag" title="Drag or use arrow keys">
+ <span class="sr" id="moveHelp">Tap to change corners, drag, or use arrow keys. Home restores the default position.</span>
+ <span class="sr" id="announcement" role="status" aria-atomic="true"></span>
+ <div class="deckHead"><h2 id="deckTitle">Soundtrack</h2><div id="mini" aria-hidden="true"></div><button id="grip" aria-describedby="moveHelp" title="Tap to switch corners, drag or use arrow keys">
    <svg viewBox="0 0 16 24" fill="currentColor" aria-hidden="true"><path d="M2 4h3v3H2zM9 4h3v3H9zM2 11h3v3H2zM9 11h3v3H9zM2 18h3v3H2zM9 18h3v3H9z"/></svg>
    <span></span></button>
   <button id="retry" hidden aria-label="Resume playback">▷</button>
@@ -95,7 +98,7 @@
   </div>
   <p id="hint">Select a track to load YouTube. All 11 tracks play in sequence and repeat, even in the mini player.</p>
  </div>
- <div class="tracks"><div id="reference"></div><h3>Ten selections</h3><div id="queue"></div></div>
+ <div class="tracks" role="group" aria-label="Playlist"><div id="reference"></div><h3>Ten selections</h3><div id="queue"></div></div>
 </dialog>
 <script type="module" src="music.mjs"></script>
 </body>
