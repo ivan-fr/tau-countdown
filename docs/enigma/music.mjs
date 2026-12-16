@@ -8,7 +8,7 @@ const tracks = [
   ['25_5Acq0gFI','KSLV Noh','Override','Slowed + Reverb'],
   ['fHFJtp9dcYY','Portwave','Shadow Lady','Slowed + Reverb'],
   ['ZKensWMOdAw','Mr.Kitty','After Dark','Slowed + Reverb'],
-  ['wW6L7GGW2Aw','Crystal Castles','Kerosene','Slowed + Reverb'],
+  ['l4utYNcIw68','Pastel Ghost','Silhouette','Slowed + Reverb'],
   ['cLupeDNMauk','akiaura, LONOWN, STM','Sleepwalker'],
   ['9DMw0pa1rtM','Øneheart, reidenshi','snowfall','Slowed + Reverb']
 ]
