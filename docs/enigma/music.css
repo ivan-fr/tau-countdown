@@ -139,10 +139,12 @@ html:has(#deck[open]:not(.floating)){overflow:hidden}
  body:has(.floating) main{grid-template-columns:max(39%,clamp(222px,36vw + 20px,320px)) minmax(0,1fr)}
 }
 @media(orientation:portrait) and (max-height:690px){
- body:has(.floating) .vision{width:max(45px,calc(var(--room)*.36))}
- body:has(.floating) .divider{margin:5px 0}
- body:has(.floating) h1,body:has(.floating) .tau{margin-top:5px}
- body:has(.floating) .unit{gap:5px}
+ body:has(.floating) .vision{width:clamp(45px,calc(var(--room) - 168px),var(--room)*.36)}
+ body:has(.floating) .divider{margin:10px 0}
+ body:has(.floating) h1{margin-top:5px}
+ body:has(.floating) .tau{margin-top:14px}
+ body:has(.floating) .unit{gap:7px}
+ body:has(.floating) .timer i{margin-bottom:calc(7px + clamp(18px,5cqw,24px))}
 }
 @media(orientation:portrait) and (max-height:530px){
  body:has(.floating) :is(.vision,.divider){display:none}
