@@ -78,8 +78,13 @@
 </main>
 <a class="token" href="https://uniscan.cc/brc20/%CF%84%C2%B3" target="_blank" rel="noopener noreferrer" aria-label="View τ³ on UniScan (opens in a new tab)" title="τ³ on UniScan"><b>τ³</b><span>UniScan ↗</span></a>
 <script type="module" src="app.mjs?v=local1"></script>
+<div id="safeBounds" aria-hidden="true"></div>
 <dialog id="deck" aria-labelledby="deckTitle">
- <div class="deckHead"><h2 id="deckTitle">Soundtrack</h2><div id="mini" aria-hidden="true"></div><button id="stop" aria-label="Close and stop music" title="Close and stop music">×</button></div>
+ <div class="deckHead"><h2 id="deckTitle">Soundtrack</h2><div id="mini" aria-hidden="true"></div><button id="grip" aria-label="Move player with arrow keys or drag" title="Drag or use arrow keys">
+   <svg viewBox="0 0 16 24" fill="currentColor" aria-hidden="true"><path d="M2 4h3v3H2zM9 4h3v3H9zM2 11h3v3H2zM9 11h3v3H9zM2 18h3v3H2zM9 18h3v3H9z"/></svg>
+   <span></span></button>
+  <button id="fold" hidden aria-label="Minimize player" title="Minimize player">−</button>
+  <button id="stop" aria-label="Close and stop music" title="Close and stop music">×</button></div>
  <div class="console">
   <div id="screen" hidden></div>
   <div id="transport" hidden>

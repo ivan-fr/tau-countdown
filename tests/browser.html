@@ -79,8 +79,27 @@ try {
     ensure(box.width>0 && box.left>=0 && box.right<=width && box.top>=0 && box.bottom<=height,'soundtrack bounds '+width)
     ensure(find('.tracks').scrollWidth<=find('.tracks').clientWidth,'track width '+width)
   }
+  // Keep the CI browser offline while exercising the real player controls.
+  const doc=frame.contentDocument
+  const create=doc.createElement.bind(doc)
+  doc.createElement=(tag,...args)=>{
+    const node=create(tag,...args)
+    if(tag==='iframe')node.srcdoc='<p>Player fixture</p>'
+    return node
+  }
+  find('#reference .track').click()
+  delete doc.createElement
+  const video=find('#screen iframe')
+  ensure(video && !find('#fold').hidden,'player ready')
+  find('#fold').click()
+  const before=find('#deck').getBoundingClientRect()
+  ensure(find('#deck').classList.contains('floating') && video.clientHeight>=200,'floating player')
+  find('#grip').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}))
+  ensure(find('#deck').getBoundingClientRect().left<before.left,'move floating player')
+  find('#fold').click()
+  ensure(!find('#deck').classList.contains('floating') && find('#screen iframe')===video,'keep player on expand')
   find('#stop').click()
-  ensure(!find('#deck').open,'close soundtrack')
+  ensure(!find('#deck').open && !find('#screen iframe'),'close soundtrack')
   frame.height=1220
   if(!find('#motion').hidden){
     const paused=find('#motion').getAttribute('aria-pressed')
