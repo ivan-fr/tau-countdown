@@ -114,9 +114,10 @@ try {
   ensure(ids.length===10 && new Set(ids).size===ids.length && params.get('loop')==='1','loop all tracks')
   events.onReady({target:{setLoop:value=>{loop=value}}})
   ensure(loop,'YouTube loop enabled')
-  for(const n of [ids.length-1,0]){
+  const titles=Array.from(doc.querySelectorAll('.track strong'),node=>node.textContent)
+  for(const n of [...ids.keys(),0]){
     events.onStateChange({data:-1,target:{getPlaylist:()=>ids,getPlaylistIndex:()=>n}})
-    ensure(find('#grip span').textContent===(n?'snowfall':'HEXSTORM'),'mini title after transition')
+    ensure(find('#grip span').textContent===titles[n],'mini title after transition')
     ensure(find('#watch').href.endsWith(ids[n]) && find('#screen iframe')===video,'keep player during playlist')
   }
   let reloads=0,nextIndex=-1

@@ -1,15 +1,15 @@
 import {monitor} from './recovery.mjs'
 const tracks = [
   ['N8RovtpUdUA','Lxzt','HEXSTORM','Slowed + Reverb'],
-  ['TnfQPspfD3w','VØJ, Narvent','Memory Reboot','Slowed'],
-  ['TM5WWEEuoQU','DVRST','Dream Space','Slowed + Reverb'],
+  ['izPATSdGxng','Narvent','Fainted'],
+  ['RYlt0cQ4kxs','LXST CXNTURY','ODIUM'],
   ['DTiHOO6lIs4','Lxzt','YVVN'],
-  ['9GhSoW5MGKI','MoonDeity','NEON BLADE','Slowed + Reverb'],
-  ['25_5Acq0gFI','KSLV Noh','Override','Slowed + Reverb'],
-  ['ZKensWMOdAw','Mr.Kitty','After Dark','Slowed + Reverb'],
-  ['l4utYNcIw68','Pastel Ghost','Silhouette','Slowed + Reverb'],
-  ['cLupeDNMauk','akiaura, LONOWN, STM','Sleepwalker'],
-  ['9DMw0pa1rtM','Øneheart, reidenshi','snowfall','Slowed + Reverb']
+  ['QJufE7T0tGo','INTERWORLD','RAPTURE','Slowed + Reverb'],
+  ['gIH0UoNn6Us','Kordhell','FATALITY','Slowed + Reverb'],
+  ['y94bTAYTRzI','DVRST','REASON TO LIVE','Slowed + Reverb'],
+  ['ryUG5eVzv-M','Pastel Ghost','Iris','Slowed + Reverb'],
+  ['AxEHkaeSdGY','HOME','Resonance','Slowed + Reverb'],
+  ['0xxO1nhQGx0','Øneheart','apathy','Slowed + Reverb']
 ]
 const el = id => document.getElementById(id)
 const deck = el('deck')
