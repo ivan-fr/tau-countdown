@@ -1,5 +1,5 @@
 import {remaining,heat} from './time.mjs'
-import {paint} from './vision.mjs'
+import {paint} from './vision.mjs?v=dense1'
 const $=id=>document.getElementById(id)
 const shapes=['M4 1H48L41 8H11Z','M49 2V40L45 44L42 40V10Z',
  'M49 46V88L42 81V50Z','M4 89H48L41 82H11Z','M3 46L10 50V81L3 88Z',
