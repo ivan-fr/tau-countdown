@@ -37,7 +37,21 @@
 </linearGradient>
 <linearGradient id="ray"><stop stop-color="#ffb839" stop-opacity="0"/><stop offset=".5" stop-color="#ffd88b"/><stop offset="1" stop-color="#ffb839" stop-opacity="0"/></linearGradient>
 <radialGradient id="shine"><stop stop-color="#fff"/><stop offset=".15" stop-color="#ffeaac"/><stop offset=".35" stop-color="#ff9b14" stop-opacity=".6"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
-<path id="tri" d="M0 -130 112.583 65H-112.583Z"/>
+<!-- Maxwell-inspired symmetric deltoid. Cubic Hermite segments at 30° intervals
+     approximate (130/3) (2 sin t − sin 2t, −2 cos t − cos 2t). -->
+<path id="tri" stroke-linejoin="round" d="M0 -130
+ C0 -130 0.269 -117.385 5.806 -96.722
+ C11.342 -76.059 22.402 -47.866 37.528 -21.667
+ C52.654 4.533 71.54 28.207 86.667 43.333
+ C101.793 58.46 112.583 65 112.583 65
+ C112.583 65 101.524 58.925 80.861 53.389
+ C60.198 47.852 30.252 43.333 0 43.333
+ C-30.252 43.333 -60.198 47.852 -80.861 53.389
+ C-101.524 58.925 -112.583 65 -112.583 65
+ C-112.583 65 -101.793 58.46 -86.667 43.333
+ C-71.54 28.207 -52.654 4.533 -37.528 -21.667
+ C-22.402 -47.866 -11.342 -76.059 -5.806 -96.722
+ C-0.269 -117.385 0 -130 0 -130Z"/>
 <g id="flare"><circle r="24" fill="url(#shine)"/><path d="M-67 0h134" stroke="url(#ray)"/><path d="M0 -20 1 -1 16 0 1 1 0 20 -1 1 -16 0 -1 -1" fill="#fffbd3"/></g>
 <g id="arc"><path d="M-79 -147A167 167 0 0 1 79 -147" stroke="#e9b86c" stroke-width="1.5"/><path d="M-54 -128A139 139 0 0 1 54 -128" stroke="#e9b86c"/><circle cy="-167" r="2" fill="#ffdc97"/></g>
 </defs>
