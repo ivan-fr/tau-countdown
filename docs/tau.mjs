@@ -32,7 +32,7 @@ export function clock(ms) {
 }
 export const validUnits = u => Number.isInteger(u) && u>=1 && u<=1000
 export function draw(min,max,source=()=>crypto.getRandomValues(new Uint32Array(1))[0]) {
-  if (!validUnits(min)||!validUnits(max)||min>max) throw new RangeError('Bornes invalides')
+  if (!validUnits(min)||!validUnits(max)||min>max) throw new RangeError('Invalid range')
   const count = max-min+1
   const limit = 2**32 - (2**32 % count)
   let r

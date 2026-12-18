@@ -1,4 +1,4 @@
-import {pad,blocks,clock,instant,dayTime,MICRO,draw,badge,phase,validSession,validUnits} from './tau.mjs?v=scales'
+import {pad,blocks,clock,instant,dayTime,MICRO,draw,badge,phase,validSession,validUnits} from './tau.mjs?v=english1'
 const $=id=>document.getElementById(id)
 const key='tau-countdown.session.v1'
 let frozen=false,mode='random',session,lastPhase,previousClock='',previousUtc=''
@@ -23,7 +23,7 @@ function read(field){
 function numberField(group,id,label,value){
   const box=document.createElement('div')
   box.className='field'
-  box.innerHTML='<label for="'+id+'">'+label+' (µTau)</label><div class="step"><button type="button" aria-label="Diminuer : '+label+'">−</button><input id="'+id+'" inputmode="numeric" aria-describedby="unitsHint" required maxlength="4" autocomplete="off"><button type="button" aria-label="Augmenter : '+label+'">+</button></div>'
+  box.innerHTML='<label for="'+id+'">'+label+' (µTau)</label><div class="step"><button type="button" aria-label="Decrease '+label+'">−</button><input id="'+id+'" inputmode="numeric" aria-describedby="unitsHint" required maxlength="4" autocomplete="off"><button type="button" aria-label="Increase '+label+'">+</button></div>'
   $(group+'Fields').append(box)
   const input=$(id)
   fields[id]=input
@@ -34,7 +34,7 @@ function numberField(group,id,label,value){
   const change=by=>{
     input.value=pad(Math.min(1000,Math.max(1,(read(input)||0)+by)))
     clearError()
-    $('feedback').textContent=label+' : '+input.value+' microtaus'
+    $('feedback').textContent=label+' '+input.value+(read(input)===1?' microtau':' microtaus')
   }
   box.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>change(i?1:-1))
   input.onkeydown=e=>{
@@ -51,7 +51,7 @@ function save(){
     else localStorage.removeItem(key)
   }catch{
     $('pin').checked=false
-    $('notice').textContent='Stockage indisponible. Cette session reste ouverte ici.'
+    $('notice').textContent='Browser storage is unavailable. This session will only last until you reload.'
   }
 }
 try {
@@ -61,12 +61,12 @@ try {
 session??=create('random',15,250,60)
 numberField('random','min','Minimum',session.min)
 numberField('random','max','Maximum',session.max)
-numberField('manual','manual','Durée',session.mode==='manual'?session.units:60)
+numberField('manual','manual','Duration',session.mode==='manual'?session.units:60)
 function select(next){
   mode=next
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
   for(const name of ['random','manual','cycle']) $(name+'Fields').hidden=mode!==name
-  const [icon,label]={random:['shuffle','Nouveau tirage'],manual:['go','Lancer le compte à rebours'],cycle:['loop','Lancer le cycle 7-3']}[mode]
+  const [icon,label]={random:['shuffle','New random countdown'],manual:['go','Start countdown'],cycle:['loop','Start 7–3 cycle']}[mode]
   $('actionLabel').textContent=label
   $('actionIcon').setAttribute('href','#'+icon)
   clearError()
@@ -79,17 +79,17 @@ $('settings').onsubmit=e=>{
   clearError()
   const ids=mode==='manual'?['manual']:mode==='random'?['min','max']:[]
   for(const id of ids){
-    if(!validUnits(read(fields[id])))return invalid(fields[id],'Saisis un entier entre 001 et 1 000 µTau.')
+    if(!validUnits(read(fields[id])))return invalid(fields[id],'Enter a whole number from 001 to 1 000 µTau.')
   }
   const min=mode==='random'?read(fields.min):session.min
   const max=mode==='random'?read(fields.max):session.max
   const manual=read(fields.manual)
-  if(min>max)return invalid(fields.min,'Le minimum doit être inférieur ou égal au maximum.')
+  if(min>max)return invalid(fields.min,'Minimum must be less than or equal to maximum.')
   session=create(mode,min,max,manual)
   lastPhase=undefined
   if($('pin').checked)save()
   render(now())
-  $('feedback').textContent='Session '+session.id+' démarrée, '+session.units+' microtaus.'
+  $('feedback').textContent='Session '+session.id+' started with '+session.units+(session.units===1?' microtau.':' microtaus.')
 }
 function stamp(offset){
   const [y,m,u]=instant(session.start,offset)
@@ -128,7 +128,7 @@ function render(t){
   if(sec!==previousUtc){
     // A readable snapshot, separate from the rapidly changing graphical digits.
     const units=['millitaus','microtaus','nanotaus','picotaus','femtotaus']
-    $('reading').textContent='Année '+values[0]+', '+digits.slice(1).map((v,i)=>v.textContent+' '+units[i]).join(', ')
+    $('reading').textContent='Year '+values[0]+', '+digits.slice(1).map((v,i)=>v.textContent+' '+units[i]).join(', ')
     $('utc').textContent=new Date(sec*1000).toISOString().slice(11,19)
     dayTime(t).forEach((value,i)=>dayDigits[i].textContent=value)
     previousUtc=sec
@@ -136,19 +136,19 @@ function render(t){
   const {offset,part,units,end}=phase(session,t)
   const left=Math.max(0,end-t)
   if(lastPhase!==offset){
-    if(lastPhase!==undefined)$('feedback').textContent='Intervalle '+part+' du cycle, '+units+' microtaus.'
+    if(lastPhase!==undefined)$('feedback').textContent='Cycle interval '+part+' of 2, '+units+' microtaus.'
     $('badge').textContent='SESSION #'+session.id
     $('duration').textContent=blocks(units)
     $('begin').innerHTML=stamp(offset)
     $('end').innerHTML=stamp(offset+units)
-    $('sessionLabel').textContent=part?'Cycle 7-3 · intervalle '+part+'/2':session.mode==='manual'?'Durée manuelle':'Durée tirée pour cette session'
+    $('sessionLabel').textContent=part?'7–3 cycle · interval '+part+'/2':session.mode==='manual'?'Selected duration':'Random duration for this session'
     lastPhase=offset
     previousClock=''
   }
   if(previousClock!==Math.ceil(left/1000)){
     $('clock').innerHTML=clock(left).join('<span>:</span>')
-    $('status').textContent=left?'Temps restant':'Échéance atteinte'
-    if(!left)$('feedback').textContent='Échéance atteinte.'
+    $('status').textContent=left?'Time left':'Countdown complete'
+    if(!left)$('feedback').textContent='Countdown complete.'
     previousClock=Math.ceil(left/1000)
   }
   bar.style.transform='scaleX('+Math.min(1,left/(units*MICRO))+')'
@@ -173,7 +173,7 @@ $('freeze').onclick=()=>{
   previousUtc=''
   render(now())
   $('freeze').setAttribute('aria-pressed',String(frozen))
-  $('freezeLabel').textContent=frozen?'Reprendre pTau et fTau':'Figer pTau et fTau'
+  $('freezeLabel').textContent=frozen?'Resume pTau and fTau':'Freeze pTau and fTau'
   $('freezeIcon').textContent=frozen?'▶':'Ⅱ'
 }
 $('help').onclick=()=>{$('about').showModal();$('about').scrollTop=0}
@@ -181,7 +181,7 @@ $('about').onclose=()=>$('help').focus({preventScroll:true})
 $('close').onclick=()=>$('about').close()
 $('about').onclick=e=>{if(e.target===$('about') && e.clientX<$('about').getBoundingClientRect().left)$('about').close()}
 document.addEventListener('fullscreenchange',()=>{
-  const text=document.fullscreenElement?'Quitter le plein écran':'Plein écran'
+  const text=document.fullscreenElement?'Exit full screen':'Full screen'
   $('full').title=text
   $('full').setAttribute('aria-label',text)
 })
@@ -189,6 +189,6 @@ if(!document.fullscreenEnabled)$('full').hidden=true
 $('full').onclick=async()=>{
   try{if(document.fullscreenElement)await document.exitFullscreen()
       else await document.documentElement.requestFullscreen()}
-  catch{$('notice').textContent='Le plein écran est indisponible dans ce navigateur.'}
+  catch{$('notice').textContent='Full screen is unavailable in this browser.'}
 }
 frame()
