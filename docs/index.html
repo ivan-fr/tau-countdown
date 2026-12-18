@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tau Live · Tau clock and countdown</title>
 <meta name="description" content="Watch time in Tau, from years to femtotaus. Start a random countdown, set a duration or run a repeating 7–3 cycle.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=access1">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=stable2">
 </head>
 <body>
 <a class="skip" href="#countTitle">Skip to countdown</a>
@@ -75,9 +75,11 @@
 </div>
 <form id="settings" aria-label="Next session settings" novalidate>
 <span class="sr" id="unitsHint">Enter a whole number from 1 to 1 000 microtaus. Use the up and down arrow keys to adjust it.</span>
+<div class="mode-fields">
 <div id="randomFields" class="fields"></div>
 <div id="manualFields" class="fields" hidden></div>
 <div id="cycleFields" hidden><b>007 µTau → 003 µTau</b><span>Two alternating intervals on repeat.</span></div>
+</div>
 <div class="pin"><label for="pin">Keep this session after reload</label><input id="pin" type="checkbox" role="switch"></div>
 <div id="notice" role="alert"></div>
 <div class="sr" id="feedback" role="status" aria-atomic="true"></div>
@@ -96,5 +98,5 @@
 <p>The 7–3 cycle alternates between 007 µTau and 003 µTau. Each time the countdown reaches zero, the next interval starts.</p>
 </dialog>
 <script type="module" src="sky.mjs"></script>
-<script type="module" src="app.mjs?v=english1"></script>
+<script type="module" src="app.mjs?v=stable2"></script>
 </body></html>

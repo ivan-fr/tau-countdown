@@ -89,7 +89,7 @@ h2{font-size:21px;font-weight:600;letter-spacing:-.55px;margin:0}
 #launch:hover{background:#96ffea}
 #cycleFields{display:grid;align-content:center;gap:9px;min-height:68px;font-size:14px;color:var(--muted)}
 #cycleFields b{font:17px var(--mono);color:var(--a)}
-#notice:not(:empty){font-size:13px;color:#ffd69e;margin-bottom:12px}
+#notice{color:#ffd69e;min-block-size:2lh}
 footer{padding:21px 0;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
 nav{gap:22px}a{gap:4px}
 dialog{max-width:min(91vw,500px);color:var(--ink);padding:30px;line-height:1.55}
@@ -144,7 +144,7 @@ h2{font-size:1.3rem}
 .modes button:focus-visible,.step :focus-visible{outline-offset:-3px}
 #clock{font-size:clamp(40px,16cqw,68px);font-family:var(--mono);letter-spacing:-.055em}
 #clock span{color:#8eabc8}
-.duration,.pin,.times,#cycleFields,.fields label,#notice:not(:empty){font-size:.9rem;line-height:1.45}
+.duration,.pin,.times,#cycleFields,.fields label,#notice{font-size:.9rem;line-height:1.45}
 .duration strong{font-size:1rem}
 .times{margin:18px 0;padding:16px 0;gap:12px}
 .times span,.times small{font-size:.8125rem}
@@ -155,7 +155,7 @@ h2{font-size:1.3rem}
 .step button{background:#ffffff07;color:#cee4fc}
 .step input{font-size:max(16px,1rem)}
 .step:has([aria-invalid=true]){border-color:#ffc082}
-.pin{margin:14px 0;min-height:44px}
+.pin{margin:14px 0 0;min-height:44px}
 .pin label{display:flex;align-items:center;min-height:44px}
 #pin{border:1px solid #879ab9;width:42px;height:26px;padding:4px}
 #pin:before{width:16px;height:16px}
@@ -267,3 +267,13 @@ html:has(dialog[open]){overflow:hidden}
 .help-head h2{overflow-wrap:anywhere}
 #close{flex-shrink:0}
 .brand strong{font:inherit;white-space:nowrap;display:flex}
+
+/* Keep the controls in place when the mode or current duration changes. */
+main,footer{overflow-anchor:none}
+.mode-fields{display:grid;grid-template-columns:minmax(0,1fr)}
+.mode-fields>div{grid-area:1/1;align-self:center}
+.mode-fields>[inert]{visibility:hidden}
+.modes button{font-weight:700}
+@container(max-width:24rem){
+ .duration{flex-direction:column;align-items:flex-start}
+}

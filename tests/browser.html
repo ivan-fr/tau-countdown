@@ -57,6 +57,13 @@ try {
       const box=find(selector).getBoundingClientRect()
       ensure(box.width>=44 && box.height>=44,'touch size '+selector+' '+width)
     }
+    const top=()=>find('#launch').getBoundingClientRect().top+frame.contentWindow.scrollY
+    const initialTop=top()
+    for(const mode of ['manual','cycle','random']){
+      find('[data-mode='+mode+']').click()
+      ensure(Math.abs(top()-initialTop)<1,'launch button moved '+mode+' '+width)
+      ensure(!find('#'+mode+'Fields').inert,'active controls '+mode)
+    }
     const bounds=find('#tauDay').getBoundingClientRect()
     const scale=find('#dayScale').getBoundingClientRect()
     ensure(scale.top>=bounds.bottom && scale.bottom<=find('header').getBoundingClientRect().bottom,'scale layout '+width)

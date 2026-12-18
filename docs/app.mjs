@@ -11,11 +11,14 @@ function clearError(){
     field.setAttribute('aria-describedby','unitsHint')
   }
 }
+// A validation error on tap must not summon the soft keyboard.
+let pointerLaunch=false
+$('launch').addEventListener('click',event=>{pointerLaunch=event.detail>0})
 function invalid(field,text){
   field.setAttribute('aria-invalid','true')
   field.setAttribute('aria-describedby','notice unitsHint')
   $('notice').textContent=text
-  field.focus()
+  if(!pointerLaunch)field.focus({preventScroll:true})
 }
 function read(field){
   return /^\d{1,4}$/.test(field.value)?Number(field.value):NaN
@@ -65,7 +68,11 @@ numberField('manual','manual','Duration',session.mode==='manual'?session.units:6
 function select(next){
   mode=next
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
-  for(const name of ['random','manual','cycle']) $(name+'Fields').hidden=mode!==name
+  for(const name of ['random','manual','cycle']) {
+    const group=$(name+'Fields')
+    group.hidden=false
+    group.inert=mode!==name
+  }
   const [icon,label]={random:['shuffle','New random countdown'],manual:['go','Start countdown'],cycle:['loop','Start 7–3 cycle']}[mode]
   $('actionLabel').textContent=label
   $('actionIcon').setAttribute('href','#'+icon)
@@ -84,7 +91,7 @@ $('settings').onsubmit=e=>{
   const min=mode==='random'?read(fields.min):session.min
   const max=mode==='random'?read(fields.max):session.max
   const manual=read(fields.manual)
-  if(min>max)return invalid(fields.min,'Minimum must be less than or equal to maximum.')
+  if(min>max)return invalid(fields.min,'Minimum must not exceed maximum.')
   session=create(mode,min,max,manual)
   lastPhase=undefined
   if($('pin').checked)save()
