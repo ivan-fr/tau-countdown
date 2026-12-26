@@ -56,10 +56,38 @@ function motion(){
 }
 $('motion').onclick=()=>{paused=!paused;motion();lastPaint=-Infinity}
 motion()
+const ENIGMA_DEST='https://ivanbesevic.com/enigma/'
+const REDIRECT_SECONDS=3
+let redirectTimer=null
+function cancelRedirect(){
+  if(redirectTimer){clearInterval(redirectTimer);redirectTimer=null}
+  const note=$('redirectNote')
+  if(note)note.textContent='Portal open'
+  const stay=$('stay')
+  if(stay)stay.hidden=true
+}
+if($('stay'))$('stay').onclick=cancelRedirect
 function finish(){
   finished=true
   document.body.classList.add('ended')
   $('motion').hidden=true
+  const portal=$('portal')
+  if(portal){
+    portal.hidden=false
+    let left=REDIRECT_SECONDS
+    const note=$('redirectNote')
+    if(note)note.textContent=`Redirecting in ${left}s…`
+    redirectTimer=setInterval(()=>{
+      left-=1
+      if(left>0){
+        if(note)note.textContent=`Redirecting in ${left}s…`
+      }else{
+        clearInterval(redirectTimer);redirectTimer=null
+        if(note)note.textContent='Opening Enigma…'
+        location.assign(ENIGMA_DEST)
+      }
+    },1000)
+  }
 }
 function frame(t){
   if(finished)return

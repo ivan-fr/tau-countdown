@@ -42,6 +42,13 @@ h1 svg{width:100%}
 .tau em{font-style:normal;color:#efbe79}
 .tau:before,.tau:after{margin:0 .6em}
 .ended .timer{opacity:.68}
+.portal{display:grid;justify-items:center;gap:10px;margin-top:clamp(18px,3.2svh,34px);z-index:3;animation:portalIn .6s ease-out both}
+@keyframes portalIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.enter{padding:0 28px;height:48px;border-radius:999px;border:1.5px solid #ffbe5d;background:linear-gradient(180deg,#2c1d0a,#120c05);color:#fff4d2;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 0 28px #ff9a1a42,inset 0 0 14px #ffb83924}
+.enter:hover{border-color:#fff4d2;color:#ffffff;background:linear-gradient(180deg,#3d290e,#1b1207);box-shadow:0 0 36px #ffb03866}
+.enter .arrow{color:var(--mint);font-size:15px}
+.portalMeta{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d6c6aa}
+.stay{height:28px;min-height:28px;min-width:auto;padding:0 12px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border-color:#e8ba7244;color:#ffce85}
 .token{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:clamp(18px,3.2vw,64px);padding:0 15px;gap:10px;font-size:12px}
 .token b{font-size:24px}
 :root{
@@ -79,7 +86,7 @@ main{padding:3svh 0 5svh}
  .token{z-index:3}
  main{display:grid;grid-template-columns:38% 62%;grid-template-rows:repeat(4,auto);align-content:center;justify-items:center;max-width:1180px}
  .vision{grid-area:1/1/5/2;width:min(98%,calc(var(--space)*.97))}
- h1,.divider,.timer,.tau{grid-column:2}
+ h1,.divider,.timer,.tau,.portal{grid-column:2}
  h1{width:min(62%,var(--space));margin:0}
  .divider{width:77%;margin:calc(var(--space)*.066) 0}
  .timer{width:min(92%,calc(var(--space)*1.6))}

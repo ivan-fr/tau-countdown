@@ -7,7 +7,7 @@
 <title>ENIGMA · 2027 τ Countdown</title>
 <meta name="description" content="A τ Live countdown to midnight in Paris on January 1, 2027.">
 <link rel="icon" href="sigil.svg">
-<link rel="stylesheet" href="style.css?v=local1">
+<link rel="stylesheet" href="style.css?v=enigma2027">
 <link rel="stylesheet" href="music.css">
 </head>
 <body>
@@ -90,9 +90,13 @@
 <div class="unit" aria-hidden="true"><strong id="n">000</strong>nτ</div>
 </div>
 <div class="tau" aria-hidden="true"><b id="p">000</b> pτ <em>·</em> <b id="f">000</b> fτ</div>
+<div id="portal" class="portal" hidden aria-live="polite">
+ <a id="enter" class="enter" href="https://ivanbesevic.com/enigma/"><span>Enter the Enigma</span><span class="arrow" aria-hidden="true">↗</span></a>
+ <div class="portalMeta"><span id="redirectNote">Redirecting in 3s…</span><button id="stay" class="stay" type="button">Stay</button></div>
+</div>
 </main>
 <nav class="tokenSlot" aria-label="Token"><a class="token" href="https://uniscan.cc/brc20/%CF%84%C2%B3" target="_blank" rel="noopener noreferrer" title="τ³ on UniScan"><b>τ³</b><span aria-hidden="true">UniScan ↗</span><small class="sr"> UniScan (opens in a new tab)</small></a></nav>
-<script type="module" src="app.mjs?v=dense1"></script>
+<script type="module" src="app.mjs?v=enigma2027"></script>
 <div id="safeBounds" aria-hidden="true"></div>
 <dialog id="deck" aria-labelledby="deckTitle">
  <span class="sr" id="moveHelp">Tap to change corners, drag, or use arrow keys. Home restores the default position.</span>
